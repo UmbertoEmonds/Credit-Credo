@@ -84,14 +84,9 @@ public enum Defauts {
         return lignes.enumerated().map { i, l in RegleInfo(motif: l.1, categorie: l.0, ordre: i) }
     }()
 
-    /// 50 € dès le lundi 30/11/2026 (début de la semaine du 01/12, pour que la semaine en cours ait 50 €), puis 100 € dès le 28/12/2026.
-    public static let budgets: [BudgetDate] = {
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = TimeZone(identifier: "Europe/Paris")!
-        func lundi(_ j: Int, _ m: Int) -> Date {
-            cal.date(from: DateComponents(year: 2026, month: m, day: j))!
-        }
-        return [BudgetDate(centimes: 5000, dateEffet: lundi(30, 11)),
-                BudgetDate(centimes: 10000, dateEffet: lundi(28, 12))]
-    }()
+    /// 200 € par mois dès le 01/12/2026, puis 400 € dès le 25/12/2026 (début de la 4e période).
+    public static let budgets: [BudgetDate] = [
+        BudgetDate(centimes: 20000, dateEffet: calendrierParis.date(from: DateComponents(year: 2026, month: 12, day: 1))!),
+        BudgetDate(centimes: 40000, dateEffet: calendrierParis.date(from: DateComponents(year: 2026, month: 12, day: 25))!),
+    ]
 }

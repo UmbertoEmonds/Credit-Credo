@@ -28,7 +28,7 @@ public struct DepenseSauvegardee: Codable, Equatable, Sendable {
 
 /// Sauvegarde complète des données, versionnée.
 public struct Sauvegarde: Codable, Equatable, Sendable {
-    public static let versionActuelle = 1
+    public static let versionActuelle = 2
 
     public let version: Int
     public let creeLe: Date
@@ -50,6 +50,7 @@ public struct Sauvegarde: Codable, Equatable, Sendable {
 
 public enum ErreurSauvegarde: Error, Equatable, Sendable {
     case illisible
+    case ancienneVersion(Int)
     case versionNonSupportee(Int)
     case incoherente(String)
 }
@@ -72,6 +73,7 @@ public func decoder(_ data: Data) throws(ErreurSauvegarde) -> Sauvegarde {
     // La version est lue seule : un fichier d'une version future peut avoir une autre forme.
     let version: Int
     do { version = try decodeur.decode(EnTete.self, from: data).version } catch { throw .illisible }
+    guard version >= 2 else { throw .ancienneVersion(version) }
     guard version <= Sauvegarde.versionActuelle else { throw .versionNonSupportee(version) }
 
     let s: Sauvegarde

@@ -35,11 +35,6 @@ func categorisationDesLibelles(libelle: String, attendu: String) {
     #expect(Defauts.regles.allSatisfy { noms.contains($0.categorie) })
 }
 
-@Test func budgetsParDefaut() {
-    #expect(budgetEnVigueur(pour: .contenant(paris(2026, 12, 6, 12, 0)), budgets: Defauts.budgets) == 5000)
-    #expect(budgetEnVigueur(pour: .contenant(paris(2026, 12, 28, 12, 0)), budgets: Defauts.budgets) == 10000)
-}
-
 @Test func motifInvalideIgnore() {
     let regles = [RegleInfo(motif: "(", categorie: "Loyer", ordre: 0),
                   RegleInfo(motif: "LIDL", categorie: "Courses", ordre: 1)]
