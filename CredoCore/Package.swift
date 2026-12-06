@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "CredoCore", targets: ["CredoCore"])
     ],
     targets: [
-        .target(name: "CredoCore"),
+        .target(name: "CredoCore", resources: [.process("Resources")]),
         .testTarget(name: "CredoCoreTests", dependencies: ["CredoCore"])
     ]
 )
