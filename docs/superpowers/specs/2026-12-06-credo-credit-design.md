@@ -10,8 +10,9 @@ reste valable.
 
 Après une première journée d'usage sur l'iPhone, l'auteur veut quatre changements :
 
-1. **Le nom** : l'appli s'appelle désormais **« Crédit & Credo »** (orthographe exacte : `Credo`, sans Choix revu le 06/12 : « Crédit & Credo » ; les identifiants techniques restent `CredoCredit`, `CredoCore`, `app.credocredit.perso`.
+1. **Le nom** : l'appli s'appelle désormais **« Crédit & Credo »** (orthographe exacte : `Credo`, sans
    accent ; `Crédit`, avec). Le nom « Budget » doit disparaître de l'appli et du code.
+   Choix revu le 06/12 : « Crédio » sous l'icône (nom court, jamais tronqué), « Crédit & Credo » en titre de l'accueil ; les identifiants techniques restent `CredoCredit`, `CredoCore`, `app.credocredit.perso`.
 2. **Le rythme du budget** : au lieu d'un budget par semaine du lundi au dimanche, l'auteur fixe **un budget
    par mois**, que l'appli divise en **4 périodes** selon le nombre de jours du mois.
 3. **L'apparence** : une interface **Liquid Glass** soignée (principes Apple : réponse immédiate, ressorts,
@@ -104,7 +105,7 @@ de 27.2.
 
 | Élément | Avant | Après |
 |---|---|---|
-| Nom affiché (sous l'icône) | Budget | **Crédit & Credo** |
+| Nom affiché (sous l'icône) | Budget | **Crédio** |
 | Projet / cible / schéma | `Budget.xcodeproj`, `Budget` | `CredoCredit.xcodeproj`, `CredoCredit` |
 | `PRODUCT_NAME` / module | Budget | `CredoCredit` |
 | Paquet de logique | `BudgetCore` | `CredoCore` (*mon choix : court ; « & » et accents impossibles dans un nom de module*) |

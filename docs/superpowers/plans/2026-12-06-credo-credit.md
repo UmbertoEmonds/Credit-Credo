@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Nom affiché exact : `Crédit & Credo`. Projet / cible / schéma / `PRODUCT_NAME` : `CredoCredit`. Paquet : `CredoCore`. Identifiant : `app.credocredit.perso`. Quick action : `app.credocredit.ajouter`.
+- Nom affiché sous l'icône : `Crédio` ; titre de l'accueil : `Crédit & Credo`. Projet / cible / schéma / `PRODUCT_NAME` : `CredoCredit`. Paquet : `CredoCore`. Identifiant : `app.credocredit.perso`. Quick action : `app.credocredit.ajouter`.
 - Le mot « budget » reste quand il désigne le concept (`BudgetModele`, `BudgetDate`, « budget mensuel ») ; « Budget » comme nom d'appli, `Budgetor`, `BudgetCore`, `BudgetApp` disparaissent du code et de `project.yml` (pas des anciens documents).
 - iOS 17.0 minimum (inchangé) ; paquet `platforms: [.iOS(.v17), .macOS(.v14)]`.
 - Liquid Glass, retours haptiques et nouveaux ressorts **uniquement** sous `if #available(iOS 27.2, *)` ; en dessous, rendu identique à aujourd'hui.
@@ -77,7 +77,7 @@ App/Assets.xcassets/AppIcon…      ou App/AppIcon.icon (tâche 8)
 - [ ] **Step 7: Build** : `xcodebuild -scheme CredoCredit -destination 'generic/platform=iOS Simulator' build` → `** BUILD SUCCEEDED **` ; puis `xcodebuild -scheme CredoCredit -showBuildSettings | grep DEVELOPMENT_TEAM` → l'identifiant d'équipe (non vide).
 - [ ] **Step 8: Aucun reste** : `grep -rn -i "budgetor\|BudgetCore\|BudgetApp\|\.budget()" App CredoCore project.yml Config` → aucune ligne.
 - [ ] **Step 9: Commit** — `git status` ne montre ni `Signature.local.xcconfig` ni `Budget.xcodeproj` ; message « Renommage : Crédit & Credo (CredoCredit, CredoCore, app.credocredit.perso) ».
-- [ ] **Step 10 (par l'auteur)** : supprimer l'appli « Budget » de l'iPhone, ouvrir `CredoCredit.xcodeproj`, choisir l'iPhone, Run → « Crédit & Credo » s'installe, l'équipe est déjà sélectionnée.
+- [ ] **Step 10 (par l'auteur)** : supprimer l'appli « Budget » de l'iPhone, ouvrir `CredoCredit.xcodeproj`, choisir l'iPhone, Run → « Crédio » s'installe, l'équipe est déjà sélectionnée.
 
 ### Task 2: Périodes mensuelles dans CredoCore
 
