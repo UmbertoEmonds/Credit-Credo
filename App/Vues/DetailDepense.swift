@@ -17,6 +17,7 @@ struct DetailDepenseVue: View {
     @State private var commercant: String?
     @State private var charge = false
     @State private var erreur: String?
+    @FocusState private var montantActif: Bool
 
     private var depot: Depot { Depot(contexte: contexte) }
 
@@ -31,7 +32,9 @@ struct DetailDepenseVue: View {
     private var formulaire: some View {
         Form {
             Section("Montant (\(devise))") {
-                TextField("0,00", text: $saisie).keyboardType(.decimalPad)
+                TextField("0,00", text: $saisie)
+                    .keyboardType(.decimalPad)
+                    .focused($montantActif)
                 Toggle("Remboursement", isOn: $remboursement)
                 if raison == .deviseEtrangere {
                     Text("Devise étrangère : corrigez le montant en euros puis convertissez.")
@@ -56,6 +59,13 @@ struct DetailDepenseVue: View {
                 } else {
                     Button("Supprimer", role: .destructive) { supprimer() }
                 }
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("OK") { montantActif = false }
             }
         }
         .navigationTitle("Dépense")

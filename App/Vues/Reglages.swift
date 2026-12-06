@@ -8,6 +8,7 @@ struct ReglagesVue: View {
     @State private var saisie = ""
     @State private var date = Date.now
     @State private var erreur: String?
+    @FocusState private var montantActif: Bool
 
     private var depot: Depot { Depot(contexte: contexte) }
 
@@ -42,13 +43,22 @@ struct ReglagesVue: View {
                 }
             }
             Section("Nouveau budget à partir du lundi \(jour(lundiEffectif))") {
-                TextField("Montant par semaine", text: $saisie).keyboardType(.decimalPad)
+                TextField("Montant par semaine", text: $saisie)
+                    .keyboardType(.decimalPad)
+                    .focused($montantActif)
                 DatePicker("Semaine", selection: $date, displayedComponents: .date)
                     .environment(\.timeZone, Self.calendrier.timeZone)
                 Button("Enregistrer le budget") { ajouter() }
             }
             SauvegardeSection()
             // Tâches suivantes : aide Raccourcis (T8), expiration (T9), Face ID (T10).
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("OK") { montantActif = false }
+            }
         }
         .navigationTitle("Réglages")
         .alert("Erreur", isPresented: Binding(get: { erreur != nil }, set: { if !$0 { erreur = nil } })) {
@@ -57,6 +67,7 @@ struct ReglagesVue: View {
     }
 
     private func ajouter() {
+        montantActif = false
         guard let c = Montant.analyser(saisie), c > 0 else {
             erreur = "Montant invalide."
             return
