@@ -20,10 +20,13 @@ struct BibleVue: View {
             }
             .pickerStyle(.segmented)
             .padding([.horizontal, .bottom])
-            switch onglet {
-            case .evangile: EvangileVue(service: service)
-            case .temperance: TemperanceVue()
+            // Pages glissées au doigt ; le fond reste transparent pour laisser voir le verre.
+            TabView(selection: $onglet) {
+                EvangileVue(service: service).tag(OngletBible.evangile)
+                TemperanceVue().tag(OngletBible.temperance)
             }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .animation(.default, value: onglet) // le segment fait défiler la page
         }
         .fondVerre()
         .navigationTitle("Bible")
