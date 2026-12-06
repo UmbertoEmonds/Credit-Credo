@@ -11,7 +11,11 @@ struct BudgetApp: App {
         } catch {
             fatalError("Impossible d'ouvrir la base de données : \(error)")
         }
-        Depot(contexte: conteneur.mainContext).amorcerSiVide()
+        do {
+            try Depot(contexte: conteneur.mainContext).amorcerSiVide()
+        } catch {
+            fatalError("Impossible d'initialiser les données par défaut : \(error)")
+        }
     }
 
     var body: some Scene {

@@ -7,14 +7,21 @@ import BudgetCore
 struct Depot {
     let contexte: ModelContext
 
+    /// Clé `UserDefaults` de la dernière capture Apple Pay (relue par les tâches suivantes).
+    static let cleDerniereCaptureApplePay = "derniereCaptureApplePay"
+
     /// Insère les valeurs par défaut uniquement si aucune catégorie n'existe : un second lancement ne duplique rien.
-    func amorcerSiVide() {
-        let existantes = (try? contexte.fetchCount(FetchDescriptor<CategorieModele>())) ?? 0
+    /// Un échec de lecture ou d'écriture est remonté : on ne sème jamais sur la foi d'un comptage raté.
+    func amorcerSiVide() throws {
+        let existantes = try contexte.fetchCount(FetchDescriptor<CategorieModele>())
         guard existantes == 0 else { return }
         Defauts.categories.forEach { contexte.insert(CategorieModele($0)) }
         Defauts.regles.forEach { contexte.insert(RegleModele($0)) }
         Defauts.budgets.forEach { contexte.insert(BudgetModele($0)) }
-        try? contexte.save()
+        do { try contexte.save() } catch {
+            contexte.rollback()
+            throw error
+        }
     }
 
     @discardableResult
@@ -40,9 +47,13 @@ struct Depot {
         }
 
         contexte.insert(nouvelle)
-        try contexte.save()
+        do { try contexte.save() } catch {
+            // Sans cela, l'insertion resterait en attente et l'enregistrement automatique pourrait la persister.
+            contexte.rollback()
+            throw error
+        }
         if source == .applePay {
-            UserDefaults.standard.set(Date.now, forKey: "derniereCaptureApplePay")
+            UserDefaults.standard.set(Date.now, forKey: Self.cleDerniereCaptureApplePay)
         }
         return nouvelle
     }
@@ -83,6 +94,19 @@ struct Depot {
 
     /// Remplace toutes les données. À n'appeler qu'avec une sauvegarde déjà validée par `decoder`.
     func remplacerTout(par s: Sauvegarde) throws {
+        // Aucun `save` entre suppressions et insertions, et `rollback` au moindre échec : le contexte principal
+        // s'enregistre tout seul, un état à moitié restauré ne doit jamais rester en attente.
+        // Supprimer puis réinsérer les mêmes clés `.unique` (id, nom) avant un seul `save` pourrait
+        // provoquer un conflit : non vérifiable sans simulateur, d'où le filet de sécurité.
+        do {
+            try remplacer(par: s)
+        } catch {
+            contexte.rollback()
+            throw error
+        }
+    }
+
+    private func remplacer(par s: Sauvegarde) throws {
         try contexte.delete(model: DepenseModele.self)
         try contexte.delete(model: CategorieModele.self)
         try contexte.delete(model: RegleModele.self)
