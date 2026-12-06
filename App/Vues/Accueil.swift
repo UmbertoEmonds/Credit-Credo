@@ -55,17 +55,18 @@ struct AccueilVue: View {
 
     private func entete(_ etat: EtatSemaine) -> some View {
         let jours = Semaine.contenant(.now).joursRestants(depuis: .now)
+        let couleur = couleurReste(niveauReste(reste: etat.reste, budget: etat.budget))
         return VStack(alignment: .leading, spacing: 6) {
             Text("Reste cette semaine").font(.subheadline).foregroundStyle(.secondary)
             Text(Montant.format(etat.reste))
                 .font(.system(size: 44, weight: .bold, design: .rounded))
-                .foregroundStyle(etat.reste < 0 ? .red : .primary)
+                .foregroundStyle(couleur)
                 .minimumScaleFactor(0.6).lineLimit(1)
             if etat.reste < 0 { Text("dépassé").font(.subheadline.bold()).foregroundStyle(.red) }
             Text("sur \(Montant.format(etat.budget)) · encore \(jours) \(jours > 1 ? "jours" : "jour")")
                 .font(.subheadline).foregroundStyle(.secondary)
             ProgressView(value: etat.budget > 0 ? min(max(Double(etat.depense) / Double(etat.budget), 0), 1) : (etat.depense > 0 ? 1 : 0))
-                .tint(etat.reste < 0 ? .red : .accentColor)
+                .tint(couleur)
             if etat.aVerifier > 0 {
                 Text("dont \(Montant.format(etat.aVerifier)) à vérifier").font(.footnote).foregroundStyle(.orange)
             }
@@ -76,6 +77,14 @@ struct AccueilVue: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private func couleurReste(_ niveau: NiveauReste) -> Color {
+        switch niveau {
+        case .confortable: .green
+        case .attention: .orange
+        case .critique: .red
+        }
     }
 
     private func ligne(_ d: DepenseModele) -> some View {
