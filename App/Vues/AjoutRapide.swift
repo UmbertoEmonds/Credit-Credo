@@ -71,8 +71,8 @@ struct AjoutRapideVue: View {
             if !saisie.contains(",") { saisie += saisie.isEmpty ? "0," : "," }
         default:
             if let i = saisie.firstIndex(of: ","), saisie.distance(from: i, to: saisie.endIndex) > 2 { return }
-            // Au plus 4 chiffres avant la virgule (max 9 999,99 €).
-            if !saisie.contains(","), saisie.count >= 4 { return }
+            // Au plus autant de chiffres avant la virgule que le plafond (4 : max 9 999,99 €).
+            if !saisie.contains(","), saisie.count >= String(Montant.plafond / 100).count { return }
             saisie += t
         }
     }

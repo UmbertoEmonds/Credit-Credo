@@ -74,8 +74,7 @@ struct DetailDepenseVue: View {
             guard !charge else { return }
             charge = true
             remboursement = depense.centimes < 0
-            let a = abs(depense.centimes)
-            saisie = "\(a / 100),\(String(format: "%02d", a % 100))"
+            saisie = Montant.saisie(depense.centimes)
             note = depense.note ?? ""
             categorie = depense.categorie
             date = depense.date

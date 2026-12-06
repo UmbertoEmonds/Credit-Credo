@@ -64,7 +64,7 @@ struct ReglagesVue: View {
 
     private func ajouter() {
         montantActif = false
-        guard let c = Montant.analyser(saisie), c > 0, c <= plafondBudgetCentimes else {
+        guard let c = Montant.analyser(saisie), c > 0, c <= Montant.plafond else {
             erreur = "Montant invalide."
             return
         }
@@ -76,9 +76,6 @@ struct ReglagesVue: View {
         }
     }
 }
-
-/// Plafond d'un montant saisi : 9 999,99 €, comme l'ajout rapide.
-private let plafondBudgetCentimes = 999_999
 
 private func jourLong(_ d: Date) -> String {
     let f = DateFormatter()
@@ -102,7 +99,7 @@ struct BudgetVue: View {
     init(budget: BudgetModele) {
         self.budget = budget
         let c = budget.centimes
-        _saisie = State(initialValue: String(format: "%d,%02d", c / 100, c % 100))
+        _saisie = State(initialValue: Montant.saisie(c))
     }
 
     private var depot: Depot { Depot(contexte: contexte) }
@@ -146,7 +143,7 @@ struct BudgetVue: View {
 
     private func enregistrer() {
         montantActif = false
-        guard let c = Montant.analyser(saisie), c > 0, c <= plafondBudgetCentimes else {
+        guard let c = Montant.analyser(saisie), c > 0, c <= Montant.plafond else {
             erreur = "Montant invalide."
             return
         }

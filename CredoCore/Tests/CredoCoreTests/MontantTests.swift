@@ -18,3 +18,10 @@ import Testing
     #expect(Montant.analyser("12,5,3") == nil)
     #expect(Montant.analyser("-5") == -500)
 }
+
+@Test func saisieModifiable() {
+    #expect(Montant.saisie(5) == "0,05")
+    #expect(Montant.saisie(999_999) == "9999,99")
+    #expect(Montant.saisie(-1250) == "12,50")
+    #expect(Montant.plafond == 999_999)
+}

@@ -12,6 +12,15 @@ public enum Montant {
         return f.string(from: valeur as NSDecimalNumber) ?? "\(centimes) c"
     }
 
+    /// Plafond d'un montant saisi : 9 999,99 €.
+    public static let plafond = 999_999
+
+    /// Centimes (valeur absolue) en texte modifiable, virgule et deux décimales (ex. « 1234,56 »).
+    public static func saisie(_ centimes: Int) -> String {
+        let a = abs(centimes)
+        return "\(a / 100),\(String(format: "%02d", a % 100))"
+    }
+
     /// Analyse une saisie (virgule ou point) en centimes. nil si non numérique ou égale à 0.
     public static func analyser(_ saisie: String) -> Int? {
         let texte = saisie.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
