@@ -23,14 +23,14 @@
 		1F87D890E71A688AC9F32880 /* Signature.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signature.xcconfig; sourceTree = "<group>"; };
 		4D7A90388531A6B5C13F94A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredoCreditApp.swift; sourceTree = "<group>"; };
-		4F4C1C54ECB457B8DF7C5182 /* CredoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CredoCore; path = CredoCore; sourceTree = SOURCE_ROOT; };
+		4F4C1C54ECB457B8DF7C5182 /* CredoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; path = CredoCore; sourceTree = SOURCE_ROOT; };
 		5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailDepense.swift; sourceTree = "<group>"; };
 		5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reglages.swift; sourceTree = "<group>"; };
 		7194D9537D34A01AA168D04B /* Depot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Depot.swift; sourceTree = "<group>"; };
 		817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SauvegardeSection.swift; sourceTree = "<group>"; };
 		A8049ECE65D486F642BD4951 /* Modeles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modeles.swift; sourceTree = "<group>"; };
 		BCE82684E41C1D56502384D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		C5ED89AEDA4476C73929780A /* CredoCredit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CredoCredit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5ED89AEDA4476C73929780A /* CredoCredit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CredoCredit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E67A0607A578B145D9279DFD /* Accueil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accueil.swift; sourceTree = "<group>"; };
 		F0F67F71B9B203D5BD491E83 /* AjoutRapide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AjoutRapide.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -139,7 +139,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					3224383D28550E04DAB7B657 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};

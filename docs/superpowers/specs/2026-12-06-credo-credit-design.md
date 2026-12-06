@@ -159,6 +159,10 @@ dans Xcode (nouveau projet).
 - **Réglages** : « Budget mensuel » (valeur en vigueur ce mois-ci, et « soit 50,00 € par période »), liste
   des budgets datés en €/mois, « Nouveau budget mensuel à partir du … » : la date choisie est ramenée au
   début de sa période (période suivante si elle est déjà commencée).
+- **Réglages, budgets modifiables** (demande de l'auteur, 06/12) : toucher « Ce mois-ci » ou un budget daté
+  ouvre une page pour **changer son montant** ou le **supprimer** (« Ce mois-ci » ouvre le budget en vigueur).
+  Le nouveau montant vaut aussi pour les périodes déjà commencées qu'il couvre (c'est une correction, pas un
+  nouveau budget). Le dernier budget restant ne peut pas être supprimé (sinon le reste serait toujours 0).
 - Ajout rapide, détail : inchangés hors apparence.
 
 ### 5. Liquid Glass (iOS ≥ 27.2 seulement)

@@ -164,15 +164,16 @@ Adapter `resteCompte…` (ex-test d'`etatSemaine`) à `etatPeriode` sur la péri
 
 **Interfaces:**
 - Consumes: `Periode`, `budgetEnVigueur(pour:budgets:)`, `budgetMensuelEnVigueur(au:budgets:)`, `etatPeriode`, `ErreurSauvegarde.ancienneVersion` (tâche 2).
-- Produces: `Depot.etatPeriodeCourante(maintenant:) -> EtatPeriode`, `Depot.depensesDeLaPeriode(maintenant:) -> [DepenseModele]` (remplacent les versions « Semaine »).
+- Produces: `Depot.etatPeriodeCourante(maintenant:) -> EtatPeriode`, `Depot.depensesDeLaPeriode(maintenant:) -> [DepenseModele]` (remplacent les versions « Semaine ») ; `Depot.modifierBudget(_ b: BudgetModele, centimes: Int) throws`, `Depot.supprimerBudget(_ b: BudgetModele) throws` (refuse si c'est le dernier budget : `ErreurDepot.dernierBudget` ou équivalent, message « Il faut garder au moins un budget. »).
 
 - [ ] **Step 1: Depot** : renommer et brancher sur `Periode` / `etatPeriode`.
 - [ ] **Step 2: Accueil** : titre de la carte « Reste jusqu'au \(d MMMM) » à partir de `Periode.contenant(.now).dernierJour` (fr_FR, Paris ; ex. « Reste jusqu'au 8 décembre »), « sur 50,00 € · encore N jour(s) » avec la part et `joursRestants`, liste de la période.
 - [ ] **Step 3: Réglages** : section « Budget mensuel » : « Ce mois-ci » = `budgetMensuelEnVigueur(au: .now)`, « soit X par période » = part de la période en cours ; liste des budgets datés en « X / mois » ; « Nouveau budget mensuel à partir du \(date) » : date choisie ramenée à `Periode.contenant(date).debut`, ou à `Periode.contenant(.now).suivante.debut` si ce début est passé.
+- [ ] **Step 3 bis: Budgets modifiables** (spec §4, « Réglages, budgets modifiables ») : « Ce mois-ci » et chaque budget daté deviennent des `NavigationLink` vers une page « Budget du \(date) » : champ montant (pavé décimal, bouton OK, plafond 9 999,99 € comme l'ajout rapide), bouton « Enregistrer », bouton destructif « Supprimer ce budget » avec confirmation (désactivé, ou refus avec message, s'il ne reste qu'un budget). « Ce mois-ci » ouvre le budget en vigueur.
 - [ ] **Step 4: Sauvegarde** : `.ancienneVersion` → « Sauvegarde d'une ancienne version de l'appli (budgets hebdomadaires) : non importable ».
 - [ ] **Step 5: Build** (commande de la tâche 1) → `** BUILD SUCCEEDED **` ; `grep -rn "Semaine" App` → aucune ligne.
 - [ ] **Step 6: Commit** — « Écrans : reste par période et budget mensuel ».
-- [ ] **Step 7 (par l'auteur, iPhone)** : le 06/12, l'accueil affiche « Reste jusqu'au 8 décembre », « sur 50,00 € · encore 3 jours » ; Réglages : « 200,00 € / mois, soit 50,00 € par période ».
+- [ ] **Step 7 (par l'auteur, iPhone)** : le 06/12, l'accueil affiche « Reste jusqu'au 8 décembre », « sur 50,00 € · encore 3 jours » ; Réglages : « 200,00 € / mois, soit 50,00 € par période » ; toucher un budget permet de le modifier ou de le supprimer.
 
 ### Task 4: Évangile du jour — lecture du JSON AELF
 

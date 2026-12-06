@@ -19,7 +19,7 @@ struct AccueilVue: View {
         let semaine = depot.depensesDeLaSemaine()
         NavigationStack {
             List {
-                Section { entete(etat) }
+                Section { entete(etat) } header: { titre }
                 ForEach(groupes(semaine), id: \.titre) { groupe in
                     Section(groupe.titre) {
                         ForEach(groupe.depenses) { d in
@@ -32,7 +32,8 @@ struct AccueilVue: View {
                     Section { Text("Aucune dépense cette semaine").foregroundStyle(.secondary) }
                 }
             }
-            .navigationTitle("Crédit & Credo")
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -51,6 +52,17 @@ struct AccueilVue: View {
         .sheet(isPresented: $ajoutOuvert) {
             AjoutRapideVue(onTermine: { ajoutOuvert = false })
         }
+    }
+
+    /// Titre en grand, le « & » en graisse légère (un titre de navigation ne mélange pas les graisses).
+    private var titre: some View {
+        (Text("Crédit") + Text(" & ").fontWeight(.light) + Text("Credo"))
+            .font(.largeTitle.bold())
+            .foregroundStyle(.primary)
+            .textCase(nil)
+            .accessibilityAddTraits(.isHeader)
+            .listRowInsets(EdgeInsets())
+            .padding(.bottom, 8)
     }
 
     private func entete(_ etat: EtatSemaine) -> some View {
