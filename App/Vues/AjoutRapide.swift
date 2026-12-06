@@ -4,6 +4,7 @@ import CredoCore
 
 struct AjoutRapideVue: View {
     let onTermine: () -> Void
+    let onAnnuler: () -> Void
     @Environment(\.modelContext) private var contexte
     @Query(filter: #Predicate<CategorieModele> { $0.dansGrille }, sort: \CategorieModele.ordre)
     private var grille: [CategorieModele]
@@ -19,14 +20,33 @@ struct AjoutRapideVue: View {
     }
 
     var body: some View {
+        NavigationStack {
+            contenu
+                .navigationTitle("Nouvelle dépense")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(action: onAnnuler) { Image(systemName: "xmark") }
+                            .accessibilityLabel("Annuler")
+                    }
+                }
+        }
+    }
+
+    private var contenu: some View {
         VStack(spacing: 12) {
             Text("\(remboursement ? "−" : "")\(saisie.isEmpty ? "0" : saisie) €")
                 .font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(remboursement ? .green : .primary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .animationVerre(valeur: saisie)
-            Toggle("Remboursement", isOn: $remboursement)
-            TextField("Note (facultatif)", text: $note).textFieldStyle(.roundedBorder)
+            VStack(spacing: 0) {
+                Toggle("Remboursement", isOn: $remboursement).padding(.vertical, 8)
+                Divider()
+                TextField("Note (facultatif)", text: $note).padding(.vertical, 12)
+            }
+            .padding(.horizontal)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
                 ForEach(grille, id: \.nom) { cat in
                     Button { valider(cat) } label: {

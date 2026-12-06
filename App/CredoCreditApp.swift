@@ -59,6 +59,7 @@ struct CredoCreditApp: App {
     var body: some Scene {
         WindowGroup {
             AccueilVue(ajoutOuvert: $action.ajoutDemande)
+                .tint(.green)
         }
         .modelContainer(conteneur)
     }

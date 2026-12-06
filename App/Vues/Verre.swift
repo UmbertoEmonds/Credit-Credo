@@ -3,30 +3,6 @@ import SwiftUI
 // Seul fichier à connaître Liquid Glass : tout est gardé par `#available(iOS 27.2, *)` et
 // renvoie la vue inchangée en dessous, pour que l'apparence antérieure reste identique.
 
-/// Surface de carte : verre neutre, ou surface opaque si « Réduire la transparence » ; bordure nette si contraste augmenté.
-private struct CarteVerre: ViewModifier {
-    let rayon: CGFloat
-    @Environment(\.accessibilityReduceTransparency) private var opaque
-    @Environment(\.colorSchemeContrast) private var contraste
-
-    func body(content: Content) -> some View {
-        if #available(iOS 27.2, *) {
-            let forme = RoundedRectangle(cornerRadius: rayon, style: .continuous)
-            Group {
-                if opaque {
-                    content.padding(16).background(Color(.secondarySystemGroupedBackground), in: forme)
-                } else {
-                    content.padding(16).glassEffect(.regular, in: forme)
-                }
-            }
-            .overlay { if contraste == .increased { forme.strokeBorder(.primary.opacity(0.6), lineWidth: 1).allowsHitTesting(false) } }
-            .listRowBackground(Color.clear) // la carte remplace le fond de la ligne
-        } else {
-            content
-        }
-    }
-}
-
 /// Ressort amorti sur un changement de valeur ; simple fondu si « Réduire les animations ».
 private struct AnimationVerre<V: Equatable>: ViewModifier {
     let valeur: V
@@ -102,9 +78,6 @@ private struct BoutonBarreVerre: ViewModifier {
 extension View {
     /// Bouton de barre d'outils pour l'action principale (teinté).
     func boutonBarreVerre(teinte: Color = .green) -> some View { modifier(BoutonBarreVerre(teinte: teinte)) }
-
-    /// Carte de verre neutre (ne jamais l'empiler sur un autre verre).
-    func carteVerre(rayon: CGFloat = 24) -> some View { modifier(CarteVerre(rayon: rayon)) }
 
     /// Bouton de verre ; `teinte` pour l'action principale. Remplace `.buttonStyle(...)`.
     func boutonVerre(teinte: Color? = nil) -> some View { modifier(BoutonVerre(teinte: teinte)) }

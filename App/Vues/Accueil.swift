@@ -23,7 +23,9 @@ struct AccueilVue: View {
         let periode = depot.depensesDeLaPeriode()
         NavigationStack {
             List {
-                Section { entete(etat) } header: { titre }
+                Section { titre }
+                    .listRowBackground(Color.clear).listRowSeparator(.hidden).listRowInsets(EdgeInsets())
+                Section { entete(etat) }
                 ForEach(groupes(periode), id: \.titre) { groupe in
                     Section(groupe.titre) {
                         ForEach(groupe.depenses) { d in
@@ -35,7 +37,7 @@ struct AccueilVue: View {
                 if periode.isEmpty {
                     Section { Text("Aucune dépense sur cette période").foregroundStyle(.secondary) }
                 }
-                Section { CarteEvangile(service: evangile) { bibleOuverte = true }.carteVerre() }
+                Section { CarteEvangile(service: evangile) { bibleOuverte = true } }
             }
             .fondVerre()
             .navigationTitle("")
@@ -67,7 +69,8 @@ struct AccueilVue: View {
         }
         .retourHaptique(enregistrements, succes: true)
         .sheet(isPresented: $ajoutOuvert) {
-            AjoutRapideVue(onTermine: { enregistrements += 1; ajoutOuvert = false })
+            AjoutRapideVue(onTermine: { enregistrements += 1; ajoutOuvert = false },
+                           onAnnuler: { ajoutOuvert = false })
         }
     }
 
@@ -76,10 +79,8 @@ struct AccueilVue: View {
         (Text("Crédit") + Text(" & ").fontWeight(.light) + Text("Credo"))
             .font(.largeTitle.bold())
             .foregroundStyle(.primary)
-            .textCase(nil)
             .accessibilityAddTraits(.isHeader)
-            .listRowInsets(EdgeInsets())
-            .padding(.bottom, 8)
+            .padding(.top, 8)
     }
 
     private func entete(_ etat: EtatPeriode) -> some View {
@@ -109,7 +110,6 @@ struct AccueilVue: View {
             }
         }
         .padding(.vertical, 4)
-        .carteVerre()
     }
 
     private func jourMois(_ d: Date) -> String {
