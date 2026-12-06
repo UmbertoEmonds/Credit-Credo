@@ -9,6 +9,9 @@ struct AccueilVue: View {
     @Query(sort: \CategorieModele.ordre) private var categories: [CategorieModele]
     @Binding var ajoutOuvert: Bool
     @State private var erreur: String?
+    @State private var evangile = ServiceAELF()
+    @State private var bibleOuverte = false
+    @Environment(\.scenePhase) private var phase
 
     private var depot: Depot { Depot(contexte: contexte) }
 
@@ -31,14 +34,24 @@ struct AccueilVue: View {
                 if periode.isEmpty {
                     Section { Text("Aucune dépense sur cette période").foregroundStyle(.secondary) }
                 }
+                Section { CarteEvangile(service: evangile) { bibleOuverte = true } }
             }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
+            .navigationDestination(isPresented: $bibleOuverte) { BibleVue(service: evangile, onglet: .evangile) }
+            .task { await evangile.charger() }
+            .onChange(of: phase) { _, nouvelle in
+                if nouvelle == .active { Task { await evangile.charger() } }
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink { ReglagesVue() } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel("Réglages")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { bibleOuverte = true } label: { Image(systemName: "book") }
+                        .accessibilityLabel("Bible")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { ajoutOuvert = true } label: { Image(systemName: "plus") }
