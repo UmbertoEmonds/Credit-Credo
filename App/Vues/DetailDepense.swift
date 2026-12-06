@@ -53,8 +53,9 @@ struct DetailDepenseVue: View {
                 }
                 if raison == .doublonPossible {
                     Button("Supprimer le doublon", role: .destructive) { supprimer() }
+                } else {
+                    Button("Supprimer", role: .destructive) { supprimer() }
                 }
-                Button("Supprimer", role: .destructive) { supprimer() }
             }
         }
         .navigationTitle("Dépense")
