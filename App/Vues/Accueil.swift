@@ -11,6 +11,7 @@ struct AccueilVue: View {
     @State private var erreur: String?
     @State private var evangile = ServiceAELF()
     @State private var bibleOuverte = false
+    @State private var enregistrements = 0
     @Environment(\.scenePhase) private var phase
 
     private var depot: Depot { Depot(contexte: contexte) }
@@ -34,8 +35,9 @@ struct AccueilVue: View {
                 if periode.isEmpty {
                     Section { Text("Aucune dépense sur cette période").foregroundStyle(.secondary) }
                 }
-                Section { CarteEvangile(service: evangile) { bibleOuverte = true } }
+                Section { CarteEvangile(service: evangile) { bibleOuverte = true }.carteVerre() }
             }
+            .fondVerre()
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
@@ -62,8 +64,9 @@ struct AccueilVue: View {
                 Button("OK", role: .cancel) {}
             } message: { Text(erreur ?? "") }
         }
+        .retourHaptique(enregistrements, succes: true)
         .sheet(isPresented: $ajoutOuvert) {
-            AjoutRapideVue(onTermine: { ajoutOuvert = false })
+            AjoutRapideVue(onTermine: { enregistrements += 1; ajoutOuvert = false })
         }
     }
 
@@ -88,11 +91,13 @@ struct AccueilVue: View {
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .foregroundStyle(couleur)
                 .minimumScaleFactor(0.6).lineLimit(1)
+                .animationVerre(valeur: etat.reste)
             if etat.reste < 0 { Text("dépassé").font(.subheadline.bold()).foregroundStyle(.red) }
             Text("sur \(Montant.format(etat.budget)) · encore \(jours) \(jours > 1 ? "jours" : "jour")")
                 .font(.subheadline).foregroundStyle(.secondary)
             ProgressView(value: etat.budget > 0 ? min(max(Double(etat.depense) / Double(etat.budget), 0), 1) : (etat.depense > 0 ? 1 : 0))
                 .tint(couleur)
+                .animationVerre(valeur: etat.depense)
             if etat.aVerifier > 0 {
                 Text("dont \(Montant.format(etat.aVerifier)) à vérifier").font(.footnote).foregroundStyle(.orange)
             }
@@ -103,6 +108,7 @@ struct AccueilVue: View {
             }
         }
         .padding(.vertical, 4)
+        .carteVerre()
     }
 
     private func jourMois(_ d: Date) -> String {

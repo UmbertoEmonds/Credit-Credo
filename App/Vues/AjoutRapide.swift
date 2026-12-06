@@ -11,6 +11,7 @@ struct AjoutRapideVue: View {
     @State private var remboursement = false
     @State private var note = ""
     @State private var erreur: String?
+    @State private var refus = 0
 
     private var centimes: Int? {
         guard let c = Montant.analyser(saisie) else { return nil }
@@ -23,6 +24,7 @@ struct AjoutRapideVue: View {
                 .font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(remboursement ? .green : .primary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
+                .animationVerre(valeur: saisie)
             Toggle("Remboursement", isOn: $remboursement)
             TextField("Note (facultatif)", text: $note).textFieldStyle(.roundedBorder)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
@@ -34,15 +36,17 @@ struct AjoutRapideVue: View {
                         }
                         .frame(maxWidth: .infinity, minHeight: 56)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .boutonVerre(teinte: .green)
                     .disabled(centimes == nil)
                 }
             }
+            .groupeVerre()
             Text("Uber, Uber Eats, Deliveroo, achats en ligne : à saisir à la main")
                 .font(.caption).foregroundStyle(.secondary)
             clavier
         }
         .padding()
+        .retourHaptique(refus, succes: false)
         .alert("Erreur", isPresented: Binding(get: { erreur != nil }, set: { if !$0 { erreur = nil } })) {
             Button("OK", role: .cancel) {}
         } message: { Text(erreur ?? "") }
@@ -58,10 +62,11 @@ struct AjoutRapideVue: View {
                     }
                     .font(.title2).frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.bordered)
+                .boutonVerre()
                 .accessibilityLabel(t == "⌫" ? "Effacer" : t)
             }
         }
+        .groupeVerre()
     }
 
     private func toucher(_ t: String) {
@@ -85,6 +90,7 @@ struct AjoutRapideVue: View {
                                                   note: texte.isEmpty ? nil : texte, source: .manuelle)
             onTermine()
         } catch {
+            refus += 1
             erreur = "Impossible d'enregistrer la dépense : \(error.localizedDescription)"
         }
     }

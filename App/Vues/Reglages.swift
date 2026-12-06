@@ -49,6 +49,7 @@ struct ReglagesVue: View {
             SauvegardeSection()
             // Tâches suivantes : aide Raccourcis (T8), expiration (T9), Face ID (T10).
         }
+        .fondVerre()
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {

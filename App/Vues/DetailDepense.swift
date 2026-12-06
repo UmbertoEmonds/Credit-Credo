@@ -61,6 +61,7 @@ struct DetailDepenseVue: View {
                 }
             }
         }
+        .fondVerre()
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
