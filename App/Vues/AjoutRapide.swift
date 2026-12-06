@@ -19,7 +19,7 @@ struct AjoutRapideVue: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text(saisie.isEmpty ? "0" : saisie)
+            Text("\(remboursement ? "−" : "")\(saisie.isEmpty ? "0" : saisie) €")
                 .font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(remboursement ? .green : .primary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -71,7 +71,9 @@ struct AjoutRapideVue: View {
             if !saisie.contains(",") { saisie += saisie.isEmpty ? "0," : "," }
         default:
             if let i = saisie.firstIndex(of: ","), saisie.distance(from: i, to: saisie.endIndex) > 2 { return }
-            if saisie.count < 9 { saisie += t }
+            // Au plus 4 chiffres avant la virgule (max 9 999,99 €).
+            if !saisie.contains(","), saisie.count >= 4 { return }
+            saisie += t
         }
     }
 
