@@ -47,7 +47,8 @@ struct ReglagesVue: View {
                     .environment(\.timeZone, Self.calendrier.timeZone)
                 Button("Enregistrer le budget") { ajouter() }
             }
-            // Tâches suivantes : sauvegarde (T7), aide Raccourcis (T8), expiration (T9), Face ID (T10).
+            SauvegardeSection()
+            // Tâches suivantes : aide Raccourcis (T8), expiration (T9), Face ID (T10).
         }
         .navigationTitle("Réglages")
         .alert("Erreur", isPresented: Binding(get: { erreur != nil }, set: { if !$0 { erreur = nil } })) {

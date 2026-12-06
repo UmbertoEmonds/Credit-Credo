@@ -10,6 +10,9 @@ struct Depot {
     /// Clé `UserDefaults` de la dernière capture Apple Pay (relue par les tâches suivantes).
     static let cleDerniereCaptureApplePay = "derniereCaptureApplePay"
 
+    /// Clé `UserDefaults` de la dernière sauvegarde JSON réellement exportée (relue par la tâche 9).
+    static let cleDerniereSauvegarde = "derniereSauvegarde"
+
     /// Insère les valeurs par défaut uniquement si aucune catégorie n'existe : un second lancement ne duplique rien.
     /// Un échec de lecture ou d'écriture est remonté : on ne sème jamais sur la foi d'un comptage raté.
     func amorcerSiVide() throws {

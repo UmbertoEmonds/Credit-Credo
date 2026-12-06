@@ -12,6 +12,7 @@
 		810DBF6D7D875989CB5E3867 /* Accueil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB220B307B03A1B36D0F8B9 /* Accueil.swift */; };
 		931A8DF6747AF0E997E1FA08 /* Depot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A7F22121115BFACF8E099B /* Depot.swift */; };
 		97A860767701ABA215DFB641 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 29CF2E6BBDD7C2616D0F11F7 /* Assets.xcassets */; };
+		9FA01B44F907CEA3C60CE26D /* SauvegardeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06620E74CDD9BAE6A2AA9E10 /* SauvegardeSection.swift */; };
 		CCDEC670E7718FDDA68D5AEB /* Reglages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587172D70BB6D4100C50E8E2 /* Reglages.swift */; };
 		F071B86FC0FBA1E632D79152 /* BudgetCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5B38E04DC3F79839CDB5A075 /* BudgetCore */; };
 		F509142E2C39F0F0CB650071 /* DetailDepense.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74A291DFF81B74BCF167B45 /* DetailDepense.swift */; };
@@ -19,6 +20,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		06620E74CDD9BAE6A2AA9E10 /* SauvegardeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SauvegardeSection.swift; sourceTree = "<group>"; };
 		29CF2E6BBDD7C2616D0F11F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		30168246B0CA0405D231D1B6 /* Modeles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modeles.swift; sourceTree = "<group>"; };
 		30A7F22121115BFACF8E099B /* Depot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Depot.swift; sourceTree = "<group>"; };
@@ -67,6 +69,7 @@
 				36A5FF5892785EB6A7AAB630 /* AjoutRapide.swift */,
 				B74A291DFF81B74BCF167B45 /* DetailDepense.swift */,
 				587172D70BB6D4100C50E8E2 /* Reglages.swift */,
+				06620E74CDD9BAE6A2AA9E10 /* SauvegardeSection.swift */,
 			);
 			path = Vues;
 			sourceTree = "<group>";
@@ -176,6 +179,7 @@
 				F509142E2C39F0F0CB650071 /* DetailDepense.swift in Sources */,
 				7026ECD8F38A6A03D2B4523E /* Modeles.swift in Sources */,
 				CCDEC670E7718FDDA68D5AEB /* Reglages.swift in Sources */,
+				9FA01B44F907CEA3C60CE26D /* SauvegardeSection.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
