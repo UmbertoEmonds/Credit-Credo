@@ -300,7 +300,7 @@ Adapter `resteCompte…` (ex-test d'`etatSemaine`) à `etatPeriode` sur la péri
 - Create: `App/AppIcon.icon/` (Icon Composer) **ou** Modify: `App/Assets.xcassets/AppIcon.appiconset/icone.png` (repli)
 - Modify: `project.yml` si `.icon`
 
-- [ ] **Step 1: Variantes** : générer 3 PNG 1024 dans le scratchpad, blanc sur vert verre (dégradé et reflet doux), sur l'idée « la gestion de l'argent grâce à Dieu » : la balance dont le fléau forme une croix, les mains ouvertes qui reçoivent une pièce sous une petite croix, la pièce marquée d'une croix (spec §6). Formes simples, lisibles à 60 px. **Arrêt : les montrer à l'auteur, qui choisit.**
+- [x] **Step 1: Variantes** — faite le 06/12 : l'auteur a choisi la **balance-croix sans socle, centrée** (esquisse `docs/superpowers/specs/icone/balance-croix-esquisse.png`, spec §6). La version finale reprend ce dessin (blanc sur vert verre).
 - [ ] **Step 2: Icon Composer** : construire `App/AppIcon.icon` (fond vert, calques de la variante choisie) et le déclarer dans `project.yml` comme ressource de la cible (`ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon`) ; retirer l'ancien `AppIcon.appiconset`. Build → succès et l'icône présente dans le `.app` produit (`find … -name "Assets.car"` puis `xcrun assetutil --info … | grep -i AppIcon`).
 - [ ] **Step 3: Repli** si l'étape 2 échoue (XcodeGen ou build) : `git restore`, et écrire la variante choisie en `icone.png` (1024, sans alpha) dans `AppIcon.appiconset` ; build → succès. Noter dans le rapport la voie retenue et pourquoi.
 - [ ] **Step 4: Commit** — « Icône Crédit & Credo ».

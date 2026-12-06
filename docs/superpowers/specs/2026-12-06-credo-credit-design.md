@@ -195,6 +195,8 @@ Appliquer les principes du skill apple-design :
   - **La pièce marquée** : une pièce vue de face dont le relief est une croix, avec un reflet de lumière
     venant d'en haut.
 - Avant de fabriquer l'icône finale, **2 ou 3 variantes** sont montrées à l'auteur, qui choisit.
+- **Choix de l'auteur (06/12) : la balance-croix, sans socle, centrée sur son encre** ; le fléau et le pied forment
+  la croix, une pile de pièces dans chaque plateau. Esquisse de référence : `docs/superpowers/specs/icone/balance-croix-esquisse.png`.
 - Fabrication selon l'approche A (Icon Composer) si l'intégration passe, sinon B.
 
 ### 7. Bible : évangile du jour et « La tempérance »
