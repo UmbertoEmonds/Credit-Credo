@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
-import BudgetCore
+import CredoCore
 
 /// Document JSON déjà encodé, présenté au sélecteur de fichiers système.
 struct DocumentSauvegarde: FileDocument {

@@ -1,5 +1,5 @@
 import Foundation
-@testable import BudgetCore
+@testable import CredoCore
 
 /// Construit une date en Europe/Paris.
 func paris(_ a: Int, _ m: Int, _ j: Int, _ h: Int, _ min: Int) -> Date {

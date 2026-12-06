@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import BudgetCore
+import CredoCore
 
 struct AccueilVue: View {
     @Environment(\.modelContext) private var contexte
@@ -32,7 +32,7 @@ struct AccueilVue: View {
                     Section { Text("Aucune dépense cette semaine").foregroundStyle(.secondary) }
                 }
             }
-            .navigationTitle("Budget")
+            .navigationTitle("Credo & Crédit")
             .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

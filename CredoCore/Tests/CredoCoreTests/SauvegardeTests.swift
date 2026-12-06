@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import BudgetCore
+@testable import CredoCore
 
 private func depense(id: UUID = UUID(), categorie: String = "Restos et bars") -> DepenseSauvegardee {
     DepenseSauvegardee(id: id, centimes: -1250, devise: "JPY", date: paris(2026, 12, 8, 12, 30),

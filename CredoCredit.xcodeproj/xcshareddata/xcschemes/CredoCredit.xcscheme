@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "6B5071E5FFBF237B8490DF46"
-               BuildableName = "Budget.app"
-               BlueprintName = "Budget"
-               ReferencedContainer = "container:Budget.xcodeproj">
+               BlueprintIdentifier = "3224383D28550E04DAB7B657"
+               BuildableName = "CredoCredit.app"
+               BlueprintName = "CredoCredit"
+               ReferencedContainer = "container:CredoCredit.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,10 +32,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6B5071E5FFBF237B8490DF46"
-            BuildableName = "Budget.app"
-            BlueprintName = "Budget"
-            ReferencedContainer = "container:Budget.xcodeproj">
+            BlueprintIdentifier = "3224383D28550E04DAB7B657"
+            BuildableName = "CredoCredit.app"
+            BlueprintName = "CredoCredit"
+            ReferencedContainer = "container:CredoCredit.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -55,10 +55,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6B5071E5FFBF237B8490DF46"
-            BuildableName = "Budget.app"
-            BlueprintName = "Budget"
-            ReferencedContainer = "container:Budget.xcodeproj">
+            BlueprintIdentifier = "3224383D28550E04DAB7B657"
+            BuildableName = "CredoCredit.app"
+            BlueprintName = "CredoCredit"
+            ReferencedContainer = "container:CredoCredit.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -74,10 +74,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6B5071E5FFBF237B8490DF46"
-            BuildableName = "Budget.app"
-            BlueprintName = "Budget"
-            ReferencedContainer = "container:Budget.xcodeproj">
+            BlueprintIdentifier = "3224383D28550E04DAB7B657"
+            BuildableName = "CredoCredit.app"
+            BlueprintName = "CredoCredit"
+            ReferencedContainer = "container:CredoCredit.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>

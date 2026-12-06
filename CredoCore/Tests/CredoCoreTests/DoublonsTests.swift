@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import BudgetCore
+@testable import CredoCore
 
 private func depense(_ centimes: Int, date: Date, _ source: Source, devise: String = "EUR", id: UUID = UUID()) -> DepenseInfo {
     DepenseInfo(id: id, centimes: centimes, devise: devise, date: date, commercant: nil,

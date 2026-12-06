@@ -1,6 +1,6 @@
 import Foundation
 import SwiftData
-import BudgetCore
+import CredoCore
 
 @Model
 final class DepenseModele {
@@ -84,7 +84,7 @@ final class BudgetModele {
 
 extension ModelContainer {
     /// Conteneur par défaut, dans le bac à sable de l'app (pas d'App Group : voir tâche 11).
-    static func budget() throws -> ModelContainer {
+    static func credoCredit() throws -> ModelContainer {
         try ModelContainer(for: DepenseModele.self, CategorieModele.self, RegleModele.self, BudgetModele.self)
     }
 }

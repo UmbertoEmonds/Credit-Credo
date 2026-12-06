@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import BudgetCore
+import CredoCore
 
 struct ReglagesVue: View {
     @Environment(\.modelContext) private var contexte

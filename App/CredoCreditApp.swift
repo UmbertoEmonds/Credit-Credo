@@ -6,7 +6,7 @@ import UIKit
 @MainActor
 final class ActionRapide: ObservableObject {
     static let partage = ActionRapide()
-    static let typeAjouter = "app.budgetor.ajouter"
+    static let typeAjouter = "app.credocredit.ajouter"
     @Published var ajoutDemande = false
 }
 
@@ -38,14 +38,14 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
 }
 
 @main
-struct BudgetApp: App {
+struct CredoCreditApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegue
     @StateObject private var action = ActionRapide.partage
     private let conteneur: ModelContainer
 
     init() {
         do {
-            conteneur = try ModelContainer.budget()
+            conteneur = try ModelContainer.credoCredit()
         } catch {
             fatalError("Impossible d'ouvrir la base de données : \(error)")
         }

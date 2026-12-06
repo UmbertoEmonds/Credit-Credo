@@ -1,5 +1,5 @@
 import Testing
-@testable import BudgetCore
+@testable import CredoCore
 
 @Test func semaineDuLundiAuDimanche() {
     let jeudi = paris(2026, 12, 10, 15, 0)

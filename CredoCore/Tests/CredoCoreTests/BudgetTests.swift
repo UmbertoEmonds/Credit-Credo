@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import BudgetCore
+@testable import CredoCore
 
 @Test func budgetDateNonLundiSAppliqueLaSemaineSuivante() {
     let budgets = [BudgetDate(centimes: 5000, dateEffet: paris(2026, 12, 1, 0, 0)),

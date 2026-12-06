@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import BudgetCore
+@testable import CredoCore
 
 @Test(arguments: [
     ("CB BOULANGERIE MARIE 03/11/26", "Snacks semaine"),

@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import BudgetCore
+import CredoCore
 
 struct AjoutRapideVue: View {
     let onTermine: () -> Void

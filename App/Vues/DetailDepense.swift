@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import BudgetCore
+import CredoCore
 
 struct DetailDepenseVue: View {
     let depense: DepenseModele

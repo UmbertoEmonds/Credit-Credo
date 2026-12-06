@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Budget</string>
+	<string>Credo &amp; Crédit</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -28,7 +28,7 @@
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Ajouter une dépense</string>
 			<key>UIApplicationShortcutItemType</key>
-			<string>app.budgetor.ajouter</string>
+			<string>app.credocredit.ajouter</string>
 		</dict>
 	</array>
 	<key>UILaunchScreen</key>

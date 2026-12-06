@@ -1,6 +1,6 @@
 import Foundation
 import SwiftData
-import BudgetCore
+import CredoCore
 
 /// Accès aux données : toute lecture/écriture SwiftData de l'app passe par ici.
 @MainActor

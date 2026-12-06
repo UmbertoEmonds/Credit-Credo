@@ -1,9 +1,9 @@
 # Généré en projet Xcode par `xcodegen generate` depuis la racine du dépôt.
 # Le .xcodeproj est committé pour qu'un clone fonctionne sans outil supplémentaire ;
 # ce fichier reste la source de vérité, lisible en revue contrairement à un pbxproj.
-name: Budget
+name: CredoCredit
 options:
-  bundleIdPrefix: app.budgetor
+  bundleIdPrefix: app.credocredit
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
@@ -11,10 +11,10 @@ options:
 # Déclaré ici parce que `xcodegen generate` réécrit tout le .xcodeproj : un schéma posé à la main
 # dans `xcshareddata/` disparaît à chaque régénération et Xcode affiche « No Scheme ».
 schemes:
-  Budget:
+  CredoCredit:
     build:
       targets:
-        Budget: all
+        CredoCredit: all
     run:
       config: Debug
     profile:
@@ -24,33 +24,36 @@ schemes:
 
 # Paquet local : toute la logique pure (montants, semaines, règles, sauvegarde) y vit et se teste sans simulateur.
 packages:
-  BudgetCore:
-    path: BudgetCore
+  CredoCore:
+    path: CredoCore
 
 targets:
-  Budget:
+  CredoCredit:
     type: application
     platform: iOS
     sources:
       - path: App
     dependencies:
-      - package: BudgetCore
+      - package: CredoCore
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Budget
+        CFBundleDisplayName: "Credo & Crédit"
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
         UIApplicationShortcutItems:
-          - UIApplicationShortcutItemType: app.budgetor.ajouter
+          - UIApplicationShortcutItemType: app.credocredit.ajouter
             UIApplicationShortcutItemTitle: Ajouter une dépense
             UIApplicationShortcutItemIconSymbolName: plus
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+    configFiles:
+      Debug: Config/Signature.xcconfig
+      Release: Config/Signature.xcconfig
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.budgetor.perso
+        PRODUCT_BUNDLE_IDENTIFIER: app.credocredit.perso
         # iPhone seulement : une app iPad devrait accepter les quatre orientations, et on la veut en portrait.
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
@@ -58,8 +61,7 @@ targets:
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        # Laissé vide : chacun renseigne son équipe de signature dans Xcode.
-        DEVELOPMENT_TEAM: ""
+        PRODUCT_NAME: CredoCredit
         CODE_SIGN_STYLE: Automatic
         # Swift 5 : évite la concurrence stricte de Swift 6, encore pénible avec SwiftData et App Intents.
         SWIFT_VERSION: "5.0"

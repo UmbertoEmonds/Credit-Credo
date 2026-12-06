@@ -1,5 +1,5 @@
 import Testing
-@testable import BudgetCore
+@testable import CredoCore
 
 @Test func formatFrancais() {
     // fr_FR utilise des espaces insécables (U+202F, U+00A0) : on les normalise pour comparer

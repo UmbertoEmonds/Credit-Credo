@@ -1,5 +1,5 @@
 import Testing
-@testable import BudgetCore
+@testable import CredoCore
 
 @Test(arguments: [
     (5000, NiveauReste.confortable), (3500, .confortable),
