@@ -1,8 +1,46 @@
 import SwiftUI
 import SwiftData
+import UIKit
+
+/// Relaie l'action rapide de l'icône (démarrage à froid ou à chaud) vers l'interface SwiftUI.
+@MainActor
+final class ActionRapide: ObservableObject {
+    static let partage = ActionRapide()
+    static let typeAjouter = "app.budgetor.ajouter"
+    @Published var ajoutDemande = false
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
+        config.delegateClass = SceneDelegate.self
+        return config
+    }
+}
+
+final class SceneDelegate: NSObject, UIWindowSceneDelegate {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        if let item = connectionOptions.shortcutItem { traiter(item) }
+    }
+
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem,
+                     completionHandler: @escaping (Bool) -> Void) {
+        completionHandler(traiter(shortcutItem))
+    }
+
+    @discardableResult
+    private func traiter(_ item: UIApplicationShortcutItem) -> Bool {
+        guard item.type == ActionRapide.typeAjouter else { return false }
+        Task { @MainActor in ActionRapide.partage.ajoutDemande = true }
+        return true
+    }
+}
 
 @main
 struct BudgetApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegue
+    @StateObject private var action = ActionRapide.partage
     private let conteneur: ModelContainer
 
     init() {
@@ -20,7 +58,7 @@ struct BudgetApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Text("Budget")
+            AccueilVue(ajoutOuvert: $action.ajoutDemande)
         }
         .modelContainer(conteneur)
     }

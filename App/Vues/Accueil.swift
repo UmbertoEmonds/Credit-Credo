@@ -1,0 +1,121 @@
+import SwiftUI
+import SwiftData
+import BudgetCore
+
+struct AccueilVue: View {
+    @Environment(\.modelContext) private var contexte
+    @Query private var toutes: [DepenseModele]
+    @Query private var budgets: [BudgetModele]
+    @Query(sort: \CategorieModele.ordre) private var categories: [CategorieModele]
+    @Binding var ajoutOuvert: Bool
+    @State private var erreur: String?
+
+    private var depot: Depot { Depot(contexte: contexte) }
+
+    var body: some View {
+        // Les @Query ci-dessus relancent ce corps après tout enregistrement : on relit l'état via le dépôt.
+        let _ = (toutes.count, budgets.count)
+        let etat = depot.etatSemaineCourante()
+        let semaine = depot.depensesDeLaSemaine()
+        NavigationStack {
+            List {
+                Section { entete(etat) }
+                ForEach(groupes(semaine), id: \.titre) { groupe in
+                    Section(groupe.titre) {
+                        ForEach(groupe.depenses) { d in
+                            NavigationLink(value: d) { ligne(d) }
+                        }
+                        .onDelete { indices in supprimer(indices.map { groupe.depenses[$0] }) }
+                    }
+                }
+                if semaine.isEmpty {
+                    Section { Text("Aucune dépense cette semaine").foregroundStyle(.secondary) }
+                }
+            }
+            .navigationTitle("Budget")
+            .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink { ReglagesVue() } label: { Image(systemName: "gearshape") }
+                        .accessibilityLabel("Réglages")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { ajoutOuvert = true } label: { Image(systemName: "plus") }
+                        .accessibilityLabel("Ajouter une dépense")
+                }
+            }
+            .alert("Erreur", isPresented: Binding(get: { erreur != nil }, set: { if !$0 { erreur = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: { Text(erreur ?? "") }
+        }
+        .sheet(isPresented: $ajoutOuvert) {
+            AjoutRapideVue(onTermine: { ajoutOuvert = false })
+        }
+    }
+
+    private func entete(_ etat: EtatSemaine) -> some View {
+        let jours = Semaine.contenant(.now).joursRestants(depuis: .now)
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("Reste cette semaine").font(.subheadline).foregroundStyle(.secondary)
+            Text(Montant.format(etat.reste))
+                .font(.system(size: 44, weight: .bold, design: .rounded))
+                .foregroundStyle(etat.reste < 0 ? .red : .primary)
+                .minimumScaleFactor(0.6).lineLimit(1)
+            if etat.reste < 0 { Text("dépassé").font(.subheadline.bold()).foregroundStyle(.red) }
+            Text("sur \(Montant.format(etat.budget)) · encore \(jours) \(jours > 1 ? "jours" : "jour")")
+                .font(.subheadline).foregroundStyle(.secondary)
+            ProgressView(value: etat.budget > 0 ? min(max(Double(etat.depense) / Double(etat.budget), 0), 1) : (etat.depense > 0 ? 1 : 0))
+                .tint(etat.reste < 0 ? .red : .accentColor)
+            if etat.aVerifier > 0 {
+                Text("dont \(Montant.format(etat.aVerifier)) à vérifier").font(.footnote).foregroundStyle(.orange)
+            }
+            if etat.devisesACorriger > 0 {
+                Label("\(etat.devisesACorriger) dépense\(etat.devisesACorriger > 1 ? "s" : "") en devise étrangère à corriger",
+                      systemImage: "exclamationmark.triangle.fill")
+                    .font(.footnote).foregroundStyle(.orange)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func ligne(_ d: DepenseModele) -> some View {
+        HStack {
+            Image(systemName: categories.first { $0.nom == d.categorie }?.symbole ?? "questionmark.circle")
+                .frame(width: 28).foregroundStyle(.secondary)
+            VStack(alignment: .leading) {
+                Text(d.commercant ?? d.categorie)
+                if d.commercant != nil || d.note != nil {
+                    Text([d.commercant != nil ? d.categorie : nil, d.note].compactMap { $0 }.joined(separator: " · "))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            if d.raison != nil { Circle().fill(.orange).frame(width: 8, height: 8).accessibilityLabel("À vérifier") }
+            Text(d.devise == "EUR" ? Montant.format(d.centimes) : "\(d.centimes / 100),\(String(format: "%02d", abs(d.centimes % 100))) \(d.devise)")
+                .monospacedDigit()
+        }
+    }
+
+    private struct Groupe { let titre: String; let depenses: [DepenseModele] }
+
+    private func groupes(_ depenses: [DepenseModele]) -> [Groupe] {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Paris")!
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "fr_FR")
+        f.timeZone = c.timeZone
+        f.dateFormat = "EEEE"
+        let parJour = Dictionary(grouping: depenses) { c.startOfDay(for: $0.date) }
+        return parJour.keys.sorted(by: >).map { jour in
+            let titre: String
+            if c.isDateInToday(jour) { titre = "Aujourd'hui" }
+            else if c.isDateInYesterday(jour) { titre = "Hier" }
+            else { titre = f.string(from: jour).capitalized(with: f.locale) }
+            return Groupe(titre: titre, depenses: parJour[jour]!.sorted { $0.date > $1.date })
+        }
+    }
+
+    private func supprimer(_ lot: [DepenseModele]) {
+        do { for d in lot { try depot.supprimer(d) } } catch { erreur = "Suppression impossible : \(error.localizedDescription)" }
+    }
+}

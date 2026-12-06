@@ -62,7 +62,7 @@ struct Depot {
         let comptes = comptesParCategorie()
         return etatSemaine(Semaine.contenant(maintenant),
                            depenses: toutesLesDepenses().map { info($0, comptes: comptes) },
-                           budgets: budgets())
+                           budgets: budgetsDates())
     }
 
     func depensesDeLaSemaine(maintenant: Date = .now) -> [DepenseModele] {
@@ -122,6 +122,36 @@ struct Depot {
         try contexte.save()
     }
 
+    // MARK: - Écritures et lectures pour les écrans
+
+    /// Enregistre les modifications en attente ; annule tout en cas d'échec.
+    func enregistrerModifications() throws {
+        do { try contexte.save() } catch {
+            contexte.rollback()
+            throw error
+        }
+    }
+
+    func supprimer(_ depense: DepenseModele) throws {
+        contexte.delete(depense)
+        try enregistrerModifications()
+    }
+
+    /// Un budget déjà daté du même jour est remplacé plutôt que dupliqué.
+    func ajouterBudget(centimes: Int, dateEffet: Date) throws {
+        budgets().filter { $0.dateEffet == dateEffet }.forEach { contexte.delete($0) }
+        contexte.insert(BudgetModele(BudgetDate(centimes: centimes, dateEffet: dateEffet)))
+        try enregistrerModifications()
+    }
+
+    func budgets() -> [BudgetModele] {
+        (try? contexte.fetch(FetchDescriptor<BudgetModele>(sortBy: [SortDescriptor(\.dateEffet, order: .reverse)]))) ?? []
+    }
+
+    func categories() -> [CategorieModele] {
+        (try? contexte.fetch(FetchDescriptor<CategorieModele>(sortBy: [SortDescriptor(\.ordre)]))) ?? []
+    }
+
     // MARK: - Lectures internes
 
     private func toutesLesDepenses() -> [DepenseModele] {
@@ -141,7 +171,7 @@ struct Depot {
         return modeles.map { RegleInfo(motif: $0.motif, categorie: $0.categorie, ordre: $0.ordre) }
     }
 
-    private func budgets() -> [BudgetDate] {
+    private func budgetsDates() -> [BudgetDate] {
         let modeles = (try? contexte.fetch(FetchDescriptor<BudgetModele>())) ?? []
         return modeles.map { BudgetDate(centimes: $0.centimes, dateEffet: $0.dateEffet) }
     }

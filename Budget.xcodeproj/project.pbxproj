@@ -7,10 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4A168B4A075EB393AE9262DE /* AjoutRapide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A5FF5892785EB6A7AAB630 /* AjoutRapide.swift */; };
 		7026ECD8F38A6A03D2B4523E /* Modeles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30168246B0CA0405D231D1B6 /* Modeles.swift */; };
+		810DBF6D7D875989CB5E3867 /* Accueil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB220B307B03A1B36D0F8B9 /* Accueil.swift */; };
 		931A8DF6747AF0E997E1FA08 /* Depot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A7F22121115BFACF8E099B /* Depot.swift */; };
 		97A860767701ABA215DFB641 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 29CF2E6BBDD7C2616D0F11F7 /* Assets.xcassets */; };
+		CCDEC670E7718FDDA68D5AEB /* Reglages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587172D70BB6D4100C50E8E2 /* Reglages.swift */; };
 		F071B86FC0FBA1E632D79152 /* BudgetCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5B38E04DC3F79839CDB5A075 /* BudgetCore */; };
+		F509142E2C39F0F0CB650071 /* DetailDepense.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74A291DFF81B74BCF167B45 /* DetailDepense.swift */; };
 		F8197E7BECE33EFDE61C3B8F /* BudgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E36F6E153083D6EF01B662 /* BudgetApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -18,9 +22,13 @@
 		29CF2E6BBDD7C2616D0F11F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		30168246B0CA0405D231D1B6 /* Modeles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modeles.swift; sourceTree = "<group>"; };
 		30A7F22121115BFACF8E099B /* Depot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Depot.swift; sourceTree = "<group>"; };
+		36A5FF5892785EB6A7AAB630 /* AjoutRapide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AjoutRapide.swift; sourceTree = "<group>"; };
+		587172D70BB6D4100C50E8E2 /* Reglages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reglages.swift; sourceTree = "<group>"; };
+		5FB220B307B03A1B36D0F8B9 /* Accueil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accueil.swift; sourceTree = "<group>"; };
 		7C1F0D64B81A1509B0BD59F3 /* Budget.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Budget.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7C4A01DD3A79263C879C9516 /* BudgetCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BudgetCore; path = BudgetCore; sourceTree = SOURCE_ROOT; };
 		A7E36F6E153083D6EF01B662 /* BudgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetApp.swift; sourceTree = "<group>"; };
+		B74A291DFF81B74BCF167B45 /* DetailDepense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailDepense.swift; sourceTree = "<group>"; };
 		C62DEF3EF8E7DF7CF9869C6E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -52,6 +60,17 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		2C3D2DFB9BBB534305A2917E /* Vues */ = {
+			isa = PBXGroup;
+			children = (
+				5FB220B307B03A1B36D0F8B9 /* Accueil.swift */,
+				36A5FF5892785EB6A7AAB630 /* AjoutRapide.swift */,
+				B74A291DFF81B74BCF167B45 /* DetailDepense.swift */,
+				587172D70BB6D4100C50E8E2 /* Reglages.swift */,
+			);
+			path = Vues;
+			sourceTree = "<group>";
+		};
 		AD9D3283F3A1E3E39BE042C2 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -60,6 +79,7 @@
 				30A7F22121115BFACF8E099B /* Depot.swift */,
 				C62DEF3EF8E7DF7CF9869C6E /* Info.plist */,
 				30168246B0CA0405D231D1B6 /* Modeles.swift */,
+				2C3D2DFB9BBB534305A2917E /* Vues */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -149,9 +169,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				810DBF6D7D875989CB5E3867 /* Accueil.swift in Sources */,
+				4A168B4A075EB393AE9262DE /* AjoutRapide.swift in Sources */,
 				F8197E7BECE33EFDE61C3B8F /* BudgetApp.swift in Sources */,
 				931A8DF6747AF0E997E1FA08 /* Depot.swift in Sources */,
+				F509142E2C39F0F0CB650071 /* DetailDepense.swift in Sources */,
 				7026ECD8F38A6A03D2B4523E /* Modeles.swift in Sources */,
+				CCDEC670E7718FDDA68D5AEB /* Reglages.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
