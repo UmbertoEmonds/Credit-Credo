@@ -1,4 +1,4 @@
-# Credo & Crédit — périodes mensuelles, nouveau nom, Liquid Glass
+# Crédit & Credo — périodes mensuelles, nouveau nom, Liquid Glass
 
 Date : 2026-12-06
 Statut : brouillon, à valider par l'auteur
@@ -10,7 +10,7 @@ reste valable.
 
 Après une première journée d'usage sur l'iPhone, l'auteur veut quatre changements :
 
-1. **Le nom** : l'appli s'appelle désormais **« Credo & Crédit »** (orthographe exacte : `Credo`, sans
+1. **Le nom** : l'appli s'appelle désormais **« Crédit & Credo »** (orthographe exacte : `Credo`, sans Choix revu le 06/12 : « Crédit & Credo » ; les identifiants techniques restent `CredoCredit`, `CredoCore`, `app.credocredit.perso`.
    accent ; `Crédit`, avec). Le nom « Budget » doit disparaître de l'appli et du code.
 2. **Le rythme du budget** : au lieu d'un budget par semaine du lundi au dimanche, l'auteur fixe **un budget
    par mois**, que l'appli divise en **4 périodes** selon le nombre de jours du mois.
@@ -104,13 +104,13 @@ de 27.2.
 
 | Élément | Avant | Après |
 |---|---|---|
-| Nom affiché (sous l'icône) | Budget | **Credo & Crédit** |
+| Nom affiché (sous l'icône) | Budget | **Crédit & Credo** |
 | Projet / cible / schéma | `Budget.xcodeproj`, `Budget` | `CredoCredit.xcodeproj`, `CredoCredit` |
 | `PRODUCT_NAME` / module | Budget | `CredoCredit` |
 | Paquet de logique | `BudgetCore` | `CredoCore` (*mon choix : court ; « & » et accents impossibles dans un nom de module*) |
 | Point d'entrée | `BudgetApp` | `CredoCreditApp` |
 | `ModelContainer.budget()` | — | `ModelContainer.credoCredit()` |
-| Titre de l'accueil | « Budget » | « Credo & Crédit » |
+| Titre de l'accueil | « Budget » | « Crédit & Credo » |
 | Identifiant d'appli | `app.budgetor.perso` | `app.credocredit.perso` |
 | Quick action | `app.budgetor.ajouter` | `app.credocredit.ajouter` |
 

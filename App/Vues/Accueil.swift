@@ -32,7 +32,7 @@ struct AccueilVue: View {
                     Section { Text("Aucune dépense cette semaine").foregroundStyle(.secondary) }
                 }
             }
-            .navigationTitle("Credo & Crédit")
+            .navigationTitle("Crédit & Credo")
             .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

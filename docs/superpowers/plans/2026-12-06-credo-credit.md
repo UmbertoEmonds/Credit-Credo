@@ -1,8 +1,8 @@
-# Credo & Crédit — plan d'implémentation
+# Crédit & Credo — plan d'implémentation
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Renommer l'appli en « Credo & Crédit », passer du budget hebdomadaire au budget mensuel divisé en 4 périodes, ajouter la page Bible (évangile du jour AELF, « La tempérance ») et habiller l'appli en Liquid Glass sur iOS ≥ 27.2, avec une nouvelle icône.
+**Goal:** Renommer l'appli en « Crédit & Credo », passer du budget hebdomadaire au budget mensuel divisé en 4 périodes, ajouter la page Bible (évangile du jour AELF, « La tempérance ») et habiller l'appli en Liquid Glass sur iOS ≥ 27.2, avec une nouvelle icône.
 
 **Architecture:** La logique pure reste dans le paquet Swift local (renommé `CredoCore`) et se teste avec `swift test` : périodes, parts de budget, lecture du JSON AELF, corpus et passage du jour. L'appli SwiftUI + SwiftData (projet XcodeGen renommé `CredoCredit`) affiche, stocke et appelle le réseau. Le Liquid Glass passe par quelques modificateurs centralisés qui ne changent rien sous iOS 27.2.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Nom affiché exact : `Credo & Crédit`. Projet / cible / schéma / `PRODUCT_NAME` : `CredoCredit`. Paquet : `CredoCore`. Identifiant : `app.credocredit.perso`. Quick action : `app.credocredit.ajouter`.
+- Nom affiché exact : `Crédit & Credo`. Projet / cible / schéma / `PRODUCT_NAME` : `CredoCredit`. Paquet : `CredoCore`. Identifiant : `app.credocredit.perso`. Quick action : `app.credocredit.ajouter`.
 - Le mot « budget » reste quand il désigne le concept (`BudgetModele`, `BudgetDate`, « budget mensuel ») ; « Budget » comme nom d'appli, `Budgetor`, `BudgetCore`, `BudgetApp` disparaissent du code et de `project.yml` (pas des anciens documents).
 - iOS 17.0 minimum (inchangé) ; paquet `platforms: [.iOS(.v17), .macOS(.v14)]`.
 - Liquid Glass, retours haptiques et nouveaux ressorts **uniquement** sous `if #available(iOS 27.2, *)` ; en dessous, rendu identique à aujourd'hui.
@@ -57,7 +57,7 @@ App/Assets.xcassets/AppIcon…      ou App/AppIcon.icon (tâche 8)
 
 ---
 
-### Task 1: Renommage en Credo & Crédit et signature locale
+### Task 1: Renommage en Crédit & Credo et signature locale
 
 **Files:**
 - Move: `BudgetCore/` → `CredoCore/` (`Sources/BudgetCore` → `Sources/CredoCore`, `Tests/BudgetCoreTests` → `Tests/CredoCoreTests`), `App/BudgetApp.swift` → `App/CredoCreditApp.swift`
@@ -70,14 +70,14 @@ App/Assets.xcassets/AppIcon…      ou App/AppIcon.icon (tâche 8)
 
 - [ ] **Step 1: Renommer avec `git mv`** (dossiers, fichiers, cible de test) et remplacer `BudgetCore` → `CredoCore`, `BudgetCoreTests` → `CredoCoreTests` dans `Package.swift` et les `import`/`@testable import`.
 - [ ] **Step 2: Run** `cd CredoCore && swift test` → 29 tests PASS.
-- [ ] **Step 3: `project.yml`** : `name: CredoCredit`, `bundleIdPrefix: app.credocredit`, schéma et cible `CredoCredit`, paquet `CredoCore`, `PRODUCT_BUNDLE_IDENTIFIER: app.credocredit.perso`, `PRODUCT_NAME: CredoCredit`, `CFBundleDisplayName: "Credo & Crédit"`, type de quick action `app.credocredit.ajouter` (et la constante correspondante dans le code). Retirer `DEVELOPMENT_TEAM` des réglages de la cible et ajouter `configFiles: { Debug: Config/Signature.xcconfig, Release: Config/Signature.xcconfig }`.
+- [ ] **Step 3: `project.yml`** : `name: CredoCredit`, `bundleIdPrefix: app.credocredit`, schéma et cible `CredoCredit`, paquet `CredoCore`, `PRODUCT_BUNDLE_IDENTIFIER: app.credocredit.perso`, `PRODUCT_NAME: CredoCredit`, `CFBundleDisplayName: "Crédit & Credo"`, type de quick action `app.credocredit.ajouter` (et la constante correspondante dans le code). Retirer `DEVELOPMENT_TEAM` des réglages de la cible et ajouter `configFiles: { Debug: Config/Signature.xcconfig, Release: Config/Signature.xcconfig }`.
 - [ ] **Step 4: Signature locale** : `Config/Signature.xcconfig` contient un commentaire français, `DEVELOPMENT_TEAM =` et `#include? "Signature.local.xcconfig"` ; `.gitignore` ignore `Config/Signature.local.xcconfig` ; créer ce fichier local avec `DEVELOPMENT_TEAM = <ID>` où `<ID>` est l'équipe personnelle de l'auteur, lue dans la modification Xcode non committée de `Budget.xcodeproj` (`git diff Budget.xcodeproj | grep DEVELOPMENT_TEAM`) — **ne jamais l'indexer**.
-- [ ] **Step 5: Code** : `BudgetApp` → `CredoCreditApp`, `ModelContainer.budget()` → `credoCredit()`, titre de navigation de l'accueil `"Credo & Crédit"`, messages qui nomment l'appli.
+- [ ] **Step 5: Code** : `BudgetApp` → `CredoCreditApp`, `ModelContainer.budget()` → `credoCredit()`, titre de navigation de l'accueil `"Crédit & Credo"`, messages qui nomment l'appli.
 - [ ] **Step 6: Régénérer** : `git restore Budget.xcodeproj && git rm -r Budget.xcodeproj && xcodegen generate`.
 - [ ] **Step 7: Build** : `xcodebuild -scheme CredoCredit -destination 'generic/platform=iOS Simulator' build` → `** BUILD SUCCEEDED **` ; puis `xcodebuild -scheme CredoCredit -showBuildSettings | grep DEVELOPMENT_TEAM` → l'identifiant d'équipe (non vide).
 - [ ] **Step 8: Aucun reste** : `grep -rn -i "budgetor\|BudgetCore\|BudgetApp\|\.budget()" App CredoCore project.yml Config` → aucune ligne.
-- [ ] **Step 9: Commit** — `git status` ne montre ni `Signature.local.xcconfig` ni `Budget.xcodeproj` ; message « Renommage : Credo & Crédit (CredoCredit, CredoCore, app.credocredit.perso) ».
-- [ ] **Step 10 (par l'auteur)** : supprimer l'appli « Budget » de l'iPhone, ouvrir `CredoCredit.xcodeproj`, choisir l'iPhone, Run → « Credo & Crédit » s'installe, l'équipe est déjà sélectionnée.
+- [ ] **Step 9: Commit** — `git status` ne montre ni `Signature.local.xcconfig` ni `Budget.xcodeproj` ; message « Renommage : Crédit & Credo (CredoCredit, CredoCore, app.credocredit.perso) ».
+- [ ] **Step 10 (par l'auteur)** : supprimer l'appli « Budget » de l'iPhone, ouvrir `CredoCredit.xcodeproj`, choisir l'iPhone, Run → « Crédit & Credo » s'installe, l'équipe est déjà sélectionnée.
 
 ### Task 2: Périodes mensuelles dans CredoCore
 
@@ -302,5 +302,5 @@ Adapter `resteCompte…` (ex-test d'`etatSemaine`) à `etatPeriode` sur la péri
 - [ ] **Step 1: Variantes** : générer 3 PNG 1024 dans le scratchpad (€ fin blanc, centré sur son encre à ±2 px, vert verre avec dégradé et reflet doux ; une petite croix discrète dans le prolongement de la barre haute du € ; variantes : croix au-dessus, croix intégrée à la barre, sans croix). **Arrêt : les montrer à l'auteur, qui choisit.**
 - [ ] **Step 2: Icon Composer** : construire `App/AppIcon.icon` (fond vert, calque du €, et de la croix si choisie) et le déclarer dans `project.yml` comme ressource de la cible (`ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon`) ; retirer l'ancien `AppIcon.appiconset`. Build → succès et l'icône présente dans le `.app` produit (`find … -name "Assets.car"` puis `xcrun assetutil --info … | grep -i AppIcon`).
 - [ ] **Step 3: Repli** si l'étape 2 échoue (XcodeGen ou build) : `git restore`, et écrire la variante choisie en `icone.png` (1024, sans alpha) dans `AppIcon.appiconset` ; build → succès. Noter dans le rapport la voie retenue et pourquoi.
-- [ ] **Step 4: Commit** — « Icône Credo & Crédit ».
+- [ ] **Step 4: Commit** — « Icône Crédit & Credo ».
 - [ ] **Step 5 (par l'auteur, iPhone)** : icône visible, nette, en modes clair / sombre / teinté.
