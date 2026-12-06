@@ -12,7 +12,7 @@ Après une première journée d'usage sur l'iPhone, l'auteur veut quatre changem
 
 1. **Le nom** : l'appli s'appelle désormais **« Crédit & Credo »** (orthographe exacte : `Credo`, sans
    accent ; `Crédit`, avec). Le nom « Budget » doit disparaître de l'appli et du code.
-   Choix revu le 06/12 : « Crédio » sous l'icône (nom court, jamais tronqué), « Crédit & Credo » en titre de l'accueil ; les identifiants techniques restent `CredoCredit`, `CredoCore`, `app.credocredit.perso`.
+   Choix revu le 06/12 : « Crédit & Credo » partout (« Crédio », essayé, faisait trop « crédit ») ; les identifiants techniques restent `CredoCredit`, `CredoCore`, `app.credocredit.perso`.
 2. **Le rythme du budget** : au lieu d'un budget par semaine du lundi au dimanche, l'auteur fixe **un budget
    par mois**, que l'appli divise en **4 périodes** selon le nombre de jours du mois.
 3. **L'apparence** : une interface **Liquid Glass** soignée (principes Apple : réponse immédiate, ressorts,
@@ -105,7 +105,7 @@ de 27.2.
 
 | Élément | Avant | Après |
 |---|---|---|
-| Nom affiché (sous l'icône) | Budget | **Crédio** |
+| Nom affiché (sous l'icône) | Budget | **Crédit & Credo** |
 | Projet / cible / schéma | `Budget.xcodeproj`, `Budget` | `CredoCredit.xcodeproj`, `CredoCredit` |
 | `PRODUCT_NAME` / module | Budget | `CredoCredit` |
 | Paquet de logique | `BudgetCore` | `CredoCore` (*mon choix : court ; « & » et accents impossibles dans un nom de module*) |
@@ -181,9 +181,15 @@ Appliquer les principes du skill apple-design :
 
 ### 6. Icône
 
-- Un **€ fin** (graisse légère, traits nets) blanc, centré sur son encre, sur un **vert verre** (dégradé et
-  reflet doux) ; une **petite croix discrète** évoque le « Credo » (*ma proposition*, par exemple dans le
-  prolongement de la barre haute du €).
+- Idée (revue le 06/12 par l'auteur) : **la gestion de l'argent grâce à Dieu** — l'argent reçu et géré
+  sous le regard de Dieu, pas seulement un € avec une croix. Blanc sur **vert verre** (dégradé et reflet doux),
+  formes simples lisibles en petit. Pistes à montrer (*mes propositions*) :
+  - **La balance** : une balance dont le fléau et le pied forment une croix, une pièce dans un plateau
+    (la tempérance, l'équilibre tenu par Dieu).
+  - **Les mains ouvertes** : deux mains ouvertes qui reçoivent une pièce, un rayon ou une petite croix
+    au-dessus (l'intendant qui reçoit et gère ce qui lui est confié, parabole des talents).
+  - **La pièce marquée** : une pièce vue de face dont le relief est une croix, avec un reflet de lumière
+    venant d'en haut.
 - Avant de fabriquer l'icône finale, **2 ou 3 variantes** sont montrées à l'auteur, qui choisit.
 - Fabrication selon l'approche A (Icon Composer) si l'intégration passe, sinon B.
 

@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Nom affiché sous l'icône : `Crédio` ; titre de l'accueil : `Crédit & Credo`. Projet / cible / schéma / `PRODUCT_NAME` : `CredoCredit`. Paquet : `CredoCore`. Identifiant : `app.credocredit.perso`. Quick action : `app.credocredit.ajouter`.
+- Nom affiché exact (icône et accueil) : `Crédit & Credo`. Projet / cible / schéma / `PRODUCT_NAME` : `CredoCredit`. Paquet : `CredoCore`. Identifiant : `app.credocredit.perso`. Quick action : `app.credocredit.ajouter`.
 - Le mot « budget » reste quand il désigne le concept (`BudgetModele`, `BudgetDate`, « budget mensuel ») ; « Budget » comme nom d'appli, `Budgetor`, `BudgetCore`, `BudgetApp` disparaissent du code et de `project.yml` (pas des anciens documents).
 - iOS 17.0 minimum (inchangé) ; paquet `platforms: [.iOS(.v17), .macOS(.v14)]`.
 - Liquid Glass, retours haptiques et nouveaux ressorts **uniquement** sous `if #available(iOS 27.2, *)` ; en dessous, rendu identique à aujourd'hui.
@@ -77,7 +77,7 @@ App/Assets.xcassets/AppIcon…      ou App/AppIcon.icon (tâche 8)
 - [ ] **Step 7: Build** : `xcodebuild -scheme CredoCredit -destination 'generic/platform=iOS Simulator' build` → `** BUILD SUCCEEDED **` ; puis `xcodebuild -scheme CredoCredit -showBuildSettings | grep DEVELOPMENT_TEAM` → l'identifiant d'équipe (non vide).
 - [ ] **Step 8: Aucun reste** : `grep -rn -i "budgetor\|BudgetCore\|BudgetApp\|\.budget()" App CredoCore project.yml Config` → aucune ligne.
 - [ ] **Step 9: Commit** — `git status` ne montre ni `Signature.local.xcconfig` ni `Budget.xcodeproj` ; message « Renommage : Crédit & Credo (CredoCredit, CredoCore, app.credocredit.perso) ».
-- [ ] **Step 10 (par l'auteur)** : supprimer l'appli « Budget » de l'iPhone, ouvrir `CredoCredit.xcodeproj`, choisir l'iPhone, Run → « Crédio » s'installe, l'équipe est déjà sélectionnée.
+- [ ] **Step 10 (par l'auteur)** : supprimer l'appli « Budget » de l'iPhone, ouvrir `CredoCredit.xcodeproj`, choisir l'iPhone, Run → « Crédit & Credo » s'installe, l'équipe est déjà sélectionnée.
 
 ### Task 2: Périodes mensuelles dans CredoCore
 
@@ -299,8 +299,8 @@ Adapter `resteCompte…` (ex-test d'`etatSemaine`) à `etatPeriode` sur la péri
 - Create: `App/AppIcon.icon/` (Icon Composer) **ou** Modify: `App/Assets.xcassets/AppIcon.appiconset/icone.png` (repli)
 - Modify: `project.yml` si `.icon`
 
-- [ ] **Step 1: Variantes** : générer 3 PNG 1024 dans le scratchpad (€ fin blanc, centré sur son encre à ±2 px, vert verre avec dégradé et reflet doux ; une petite croix discrète dans le prolongement de la barre haute du € ; variantes : croix au-dessus, croix intégrée à la barre, sans croix). **Arrêt : les montrer à l'auteur, qui choisit.**
-- [ ] **Step 2: Icon Composer** : construire `App/AppIcon.icon` (fond vert, calque du €, et de la croix si choisie) et le déclarer dans `project.yml` comme ressource de la cible (`ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon`) ; retirer l'ancien `AppIcon.appiconset`. Build → succès et l'icône présente dans le `.app` produit (`find … -name "Assets.car"` puis `xcrun assetutil --info … | grep -i AppIcon`).
+- [ ] **Step 1: Variantes** : générer 3 PNG 1024 dans le scratchpad, blanc sur vert verre (dégradé et reflet doux), sur l'idée « la gestion de l'argent grâce à Dieu » : la balance dont le fléau forme une croix, les mains ouvertes qui reçoivent une pièce sous une petite croix, la pièce marquée d'une croix (spec §6). Formes simples, lisibles à 60 px. **Arrêt : les montrer à l'auteur, qui choisit.**
+- [ ] **Step 2: Icon Composer** : construire `App/AppIcon.icon` (fond vert, calques de la variante choisie) et le déclarer dans `project.yml` comme ressource de la cible (`ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon`) ; retirer l'ancien `AppIcon.appiconset`. Build → succès et l'icône présente dans le `.app` produit (`find … -name "Assets.car"` puis `xcrun assetutil --info … | grep -i AppIcon`).
 - [ ] **Step 3: Repli** si l'étape 2 échoue (XcodeGen ou build) : `git restore`, et écrire la variante choisie en `icone.png` (1024, sans alpha) dans `AppIcon.appiconset` ; build → succès. Noter dans le rapport la voie retenue et pourquoi.
 - [ ] **Step 4: Commit** — « Icône Crédit & Credo ».
 - [ ] **Step 5 (par l'auteur, iPhone)** : icône visible, nette, en modes clair / sombre / teinté.
