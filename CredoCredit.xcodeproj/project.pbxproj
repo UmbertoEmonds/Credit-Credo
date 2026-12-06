@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1C49E1F4CF0218E5CDC48A82 /* Mois.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C396D30E74F7ADB24616177 /* Mois.swift */; };
 		1CA05CF9C18FFA4DA7F33963 /* Depot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7194D9537D34A01AA168D04B /* Depot.swift */; };
 		1D2E4AA03766BA22700A2330 /* Verre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BD756F6DE9ACB636EB5EAA /* Verre.swift */; };
 		2D3D656EB9E7631B9E4F3306 /* ServiceAELF.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDAC41FDF8D1E62C57B666C8 /* ServiceAELF.swift */; };
@@ -26,6 +27,7 @@
 /* Begin PBXFileReference section */
 		1F87D890E71A688AC9F32880 /* Signature.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signature.xcconfig; sourceTree = "<group>"; };
 		35BD756F6DE9ACB636EB5EAA /* Verre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Verre.swift; sourceTree = "<group>"; };
+		4C396D30E74F7ADB24616177 /* Mois.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mois.swift; sourceTree = "<group>"; };
 		4D7A90388531A6B5C13F94A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredoCreditApp.swift; sourceTree = "<group>"; };
 		4F4C1C54ECB457B8DF7C5182 /* CredoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CredoCore; path = CredoCore; sourceTree = SOURCE_ROOT; };
@@ -63,6 +65,7 @@
 				F2EEBA7E0834AF5E5E589E55 /* Bible.swift */,
 				AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */,
 				5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */,
+				4C396D30E74F7ADB24616177 /* Mois.swift */,
 				5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */,
 				817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */,
 				35BD756F6DE9ACB636EB5EAA /* Verre.swift */,
@@ -202,6 +205,7 @@
 				1CA05CF9C18FFA4DA7F33963 /* Depot.swift in Sources */,
 				3C4D32C31CD44A2533912268 /* DetailDepense.swift in Sources */,
 				8AE71DAE108C6656F3DC38F9 /* Modeles.swift in Sources */,
+				1C49E1F4CF0218E5CDC48A82 /* Mois.swift in Sources */,
 				C9022DCA883862F7DDC20F4D /* Reglages.swift in Sources */,
 				5AFAE42A421A867A16D46578 /* SauvegardeSection.swift in Sources */,
 				2D3D656EB9E7631B9E4F3306 /* ServiceAELF.swift in Sources */,
