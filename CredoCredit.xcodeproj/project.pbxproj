@@ -20,6 +20,7 @@
 		8AE71DAE108C6656F3DC38F9 /* Modeles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8049ECE65D486F642BD4951 /* Modeles.swift */; };
 		8F1EF8B1DA1E3958C3490EC0 /* AjoutRapide.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F67F71B9B203D5BD491E83 /* AjoutRapide.swift */; };
 		C9022DCA883862F7DDC20F4D /* Reglages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */; };
+		D281B3DDE7907E49019DEEE0 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 813FFBAACD52E278D6664320 /* AppIcon.icon */; };
 		E39D7612ED297C3938D6D3F5 /* CredoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7CD4F23B37FB870AF6809668 /* CredoCore */; };
 		FBFC04A98A536DB23CEF0351 /* Accueil.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67A0607A578B145D9279DFD /* Accueil.swift */; };
 /* End PBXBuildFile section */
@@ -34,6 +35,7 @@
 		5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailDepense.swift; sourceTree = "<group>"; };
 		5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reglages.swift; sourceTree = "<group>"; };
 		7194D9537D34A01AA168D04B /* Depot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Depot.swift; sourceTree = "<group>"; };
+		813FFBAACD52E278D6664320 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SauvegardeSection.swift; sourceTree = "<group>"; };
 		A8049ECE65D486F642BD4951 /* Modeles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modeles.swift; sourceTree = "<group>"; };
 		AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarteEvangile.swift; sourceTree = "<group>"; };
@@ -94,6 +96,7 @@
 		6FBDFB1FFA2861B6F0C2195F /* App */ = {
 			isa = PBXGroup;
 			children = (
+				813FFBAACD52E278D6664320 /* AppIcon.icon */,
 				4D7A90388531A6B5C13F94A0 /* Assets.xcassets */,
 				4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */,
 				7194D9537D34A01AA168D04B /* Depot.swift */,
@@ -186,6 +189,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D281B3DDE7907E49019DEEE0 /* AppIcon.icon in Resources */,
 				728C44A10C9C4A335FF8468B /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
