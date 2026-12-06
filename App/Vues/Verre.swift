@@ -14,12 +14,12 @@ private struct CarteVerre: ViewModifier {
             let forme = RoundedRectangle(cornerRadius: rayon, style: .continuous)
             Group {
                 if opaque {
-                    content.background(Color(.secondarySystemGroupedBackground), in: forme)
+                    content.padding(16).background(Color(.secondarySystemGroupedBackground), in: forme)
                 } else {
-                    content.glassEffect(.regular, in: forme)
+                    content.padding(16).glassEffect(.regular, in: forme)
                 }
             }
-            .overlay { if contraste == .increased { forme.strokeBorder(.primary.opacity(0.6), lineWidth: 1) } }
+            .overlay { if contraste == .increased { forme.strokeBorder(.primary.opacity(0.6), lineWidth: 1).allowsHitTesting(false) } }
             .listRowBackground(Color.clear) // la carte remplace le fond de la ligne
         } else {
             content
@@ -82,11 +82,27 @@ private struct BoutonVerre: ViewModifier {
     }
 
     @ViewBuilder private var bordure: some View {
-        if contraste == .increased { Capsule().strokeBorder(.primary.opacity(0.6), lineWidth: 1) }
+        if contraste == .increased { Capsule().strokeBorder(.primary.opacity(0.6), lineWidth: 1).allowsHitTesting(false) }
+    }
+}
+
+/// Bouton de barre d'outils : glass proéminent teinté ; inchangé sous 27.2.
+private struct BoutonBarreVerre: ViewModifier {
+    let teinte: Color
+
+    func body(content: Content) -> some View {
+        if #available(iOS 27.2, *) {
+            content.buttonStyle(.glassProminent).tint(teinte)
+        } else {
+            content
+        }
     }
 }
 
 extension View {
+    /// Bouton de barre d'outils pour l'action principale (teinté).
+    func boutonBarreVerre(teinte: Color = .green) -> some View { modifier(BoutonBarreVerre(teinte: teinte)) }
+
     /// Carte de verre neutre (ne jamais l'empiler sur un autre verre).
     func carteVerre(rayon: CGFloat = 24) -> some View { modifier(CarteVerre(rayon: rayon)) }
 
@@ -104,10 +120,10 @@ extension View {
     /// Ressort amorti (fondu si animations réduites) quand `valeur` change.
     func animationVerre<V: Equatable>(valeur: V) -> some View { modifier(AnimationVerre(valeur: valeur)) }
 
-    /// Retour haptique à chaque changement du déclencheur : succès ou erreur.
+    /// Retour haptique à chaque changement du déclencheur : léger à l'enregistrement, erreur sinon.
     @ViewBuilder func retourHaptique<T: Equatable>(_ declencheur: T, succes: Bool) -> some View {
         if #available(iOS 27.2, *) {
-            sensoryFeedback(succes ? .success : .error, trigger: declencheur)
+            sensoryFeedback(succes ? .impact(weight: .light) : .error, trigger: declencheur)
         } else {
             self
         }

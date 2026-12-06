@@ -57,6 +57,7 @@ struct AccueilVue: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { ajoutOuvert = true } label: { Image(systemName: "plus") }
+                        .boutonBarreVerre()
                         .accessibilityLabel("Ajouter une dépense")
                 }
             }
