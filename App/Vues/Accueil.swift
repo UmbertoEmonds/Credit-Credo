@@ -91,7 +91,7 @@ struct AccueilVue: View {
             }
             Spacer()
             if d.raison != nil { Circle().fill(.orange).frame(width: 8, height: 8).accessibilityLabel("À vérifier") }
-            Text(d.devise == "EUR" ? Montant.format(d.centimes) : "\(d.centimes / 100),\(String(format: "%02d", abs(d.centimes % 100))) \(d.devise)")
+            Text(d.devise == "EUR" ? Montant.format(d.centimes) : "\(d.centimes < 0 ? "−" : "")\(abs(d.centimes) / 100),\(String(format: "%02d", abs(d.centimes) % 100)) \(d.devise)")
                 .monospacedDigit()
         }
     }
@@ -116,6 +116,6 @@ struct AccueilVue: View {
     }
 
     private func supprimer(_ lot: [DepenseModele]) {
-        do { for d in lot { try depot.supprimer(d) } } catch { erreur = "Suppression impossible : \(error.localizedDescription)" }
+        do { try depot.supprimer(lot) } catch { erreur = "Suppression impossible : \(error.localizedDescription)" }
     }
 }

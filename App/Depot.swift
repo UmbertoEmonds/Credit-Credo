@@ -133,7 +133,12 @@ struct Depot {
     }
 
     func supprimer(_ depense: DepenseModele) throws {
-        contexte.delete(depense)
+        try supprimer([depense])
+    }
+
+    /// Suppression atomique : un seul enregistrement, annulé en bloc en cas d'échec.
+    func supprimer(_ depenses: [DepenseModele]) throws {
+        depenses.forEach { contexte.delete($0) }
         try enregistrerModifications()
     }
 

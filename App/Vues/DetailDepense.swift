@@ -3,42 +3,55 @@ import SwiftData
 import BudgetCore
 
 struct DetailDepenseVue: View {
-    @Bindable var depense: DepenseModele
+    let depense: DepenseModele
     @Environment(\.modelContext) private var contexte
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \CategorieModele.ordre) private var categories: [CategorieModele]
     @State private var saisie = ""
     @State private var remboursement = false
     @State private var note = ""
+    @State private var categorie = ""
+    @State private var date = Date.now
+    @State private var devise = "EUR"
+    @State private var raison: RaisonVerification?
+    @State private var commercant: String?
     @State private var charge = false
     @State private var erreur: String?
 
     private var depot: Depot { Depot(contexte: contexte) }
 
     var body: some View {
+        if depense.isDeleted || depense.modelContext == nil {
+            EmptyView()
+        } else {
+            formulaire
+        }
+    }
+
+    private var formulaire: some View {
         Form {
-            Section("Montant (\(depense.devise))") {
+            Section("Montant (\(devise))") {
                 TextField("0,00", text: $saisie).keyboardType(.decimalPad)
                 Toggle("Remboursement", isOn: $remboursement)
-                if depense.raison == .deviseEtrangere {
+                if raison == .deviseEtrangere {
                     Text("Devise étrangère : corrigez le montant en euros puis convertissez.")
                         .font(.footnote).foregroundStyle(.orange)
                 }
             }
             Section {
-                Picker("Catégorie", selection: $depense.categorie) {
+                Picker("Catégorie", selection: $categorie) {
                     ForEach(categories, id: \.nom) { Label($0.nom, systemImage: $0.symbole).tag($0.nom) }
                 }
                 TextField("Note", text: $note)
-                DatePicker("Date", selection: $depense.date)
+                DatePicker("Date", selection: $date)
             }
-            if let c = depense.commercant { Section("Commerçant") { Text(c) } }
+            if let c = commercant { Section("Commerçant") { Text(c) } }
             Section {
                 Button("Enregistrer") { enregistrer() }
-                if depense.raison == .deviseEtrangere {
+                if raison == .deviseEtrangere {
                     Button("Convertir en euros") { enregistrer(convertir: true) }
                 }
-                if depense.raison == .doublonPossible {
+                if raison == .doublonPossible {
                     Button("Supprimer le doublon", role: .destructive) { supprimer() }
                 }
                 Button("Supprimer", role: .destructive) { supprimer() }
@@ -53,8 +66,12 @@ struct DetailDepenseVue: View {
             let a = abs(depense.centimes)
             saisie = "\(a / 100),\(String(format: "%02d", a % 100))"
             note = depense.note ?? ""
+            categorie = depense.categorie
+            date = depense.date
+            devise = depense.devise
+            raison = depense.raison
+            commercant = depense.commercant
         }
-        .onDisappear { if contexte.hasChanges { contexte.rollback() } }
         .alert("Erreur", isPresented: Binding(get: { erreur != nil }, set: { if !$0 { erreur = nil } })) {
             Button("OK", role: .cancel) {}
         } message: { Text(erreur ?? "") }
@@ -68,6 +85,8 @@ struct DetailDepenseVue: View {
         depense.centimes = remboursement ? -abs(c) : abs(c)
         let texte = note.trimmingCharacters(in: .whitespacesAndNewlines)
         depense.note = texte.isEmpty ? nil : texte
+        depense.categorie = categorie
+        depense.date = date
         if convertir {
             depense.devise = "EUR"
             depense.raison = nil
