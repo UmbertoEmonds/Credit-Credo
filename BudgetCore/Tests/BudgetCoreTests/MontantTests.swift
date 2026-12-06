@@ -1,0 +1,17 @@
+import Testing
+@testable import BudgetCore
+
+@Test func formatFrancais() {
+    // fr_FR utilise des espaces insécables (U+202F, U+00A0) : on les normalise pour comparer
+    let n = { (s: String) in s.replacingOccurrences(of: "\u{202F}", with: " ").replacingOccurrences(of: "\u{00A0}", with: " ") }
+    #expect(n(Montant.format(123456)) == "1 234,56 €")
+    #expect(n(Montant.format(-1200)) == "-12,00 €")
+}
+
+@Test func analyseSaisie() {
+    #expect(Montant.analyser("12,5") == 1250)
+    #expect(Montant.analyser("4") == 400)
+    #expect(Montant.analyser("3.20") == 320)
+    #expect(Montant.analyser("abc") == nil)
+    #expect(Montant.analyser("0") == nil)
+}

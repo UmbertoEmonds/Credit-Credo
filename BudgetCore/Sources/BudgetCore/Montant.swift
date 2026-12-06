@@ -1,0 +1,25 @@
+import Foundation
+
+/// Montants en centimes (Int ; négatif = remboursement). Jamais de Double pour l'argent.
+public enum Montant {
+    /// Formate des centimes en euros, locale fr_FR (ex. « 1 234,56 € »).
+    public static func format(_ centimes: Int) -> String {
+        let f = NumberFormatter()
+        f.numberStyle = .currency
+        f.locale = Locale(identifier: "fr_FR")
+        f.currencyCode = "EUR"
+        let valeur = Decimal(centimes) / 100
+        return f.string(from: valeur as NSDecimalNumber) ?? "\(centimes) c"
+    }
+
+    /// Analyse une saisie (virgule ou point) en centimes. nil si non numérique ou égale à 0.
+    public static func analyser(_ saisie: String) -> Int? {
+        let texte = saisie.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
+        guard let valeur = Decimal(string: texte, locale: Locale(identifier: "en_US_POSIX")) else { return nil }
+        var centimes = valeur * 100
+        var arrondi = Decimal()
+        NSDecimalRound(&arrondi, &centimes, 0, .plain)
+        let entier = NSDecimalNumber(decimal: arrondi).intValue
+        return entier == 0 ? nil : entier
+    }
+}
