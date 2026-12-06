@@ -50,7 +50,6 @@ struct DetailDepenseVue: View {
             }
             if let c = commercant { Section("Commerçant") { Text(c) } }
             Section {
-                Button("Enregistrer") { enregistrer() }
                 if raison == .deviseEtrangere {
                     Button("Convertir en euros") { enregistrer(convertir: true) }
                 }
@@ -64,9 +63,11 @@ struct DetailDepenseVue: View {
         .fondVerre()
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
+            ToolbarItem(placement: .confirmationAction) { Button("Enregistrer") { enregistrer() } }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("OK") { montantActif = false }
+                Button { montantActif = false } label: { Image(systemName: "keyboard.chevron.compact.down") }
+                    .accessibilityLabel("Masquer le clavier")
             }
         }
         .navigationTitle("Dépense")

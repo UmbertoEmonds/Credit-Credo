@@ -44,11 +44,11 @@ private struct BoutonVerre: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 27.2, *) {
             if opaque {
-                if teinte != nil { content.buttonStyle(.borderedProminent).tint(teinte) } else { content.buttonStyle(.bordered) }
+                if teinte != nil { content.buttonStyle(.borderedProminent).tint(teinte) } else { content.buttonStyle(.bordered).tint(.primary) }
             } else if let teinte {
                 content.buttonStyle(.glassProminent).tint(teinte).overlay { bordure }
             } else {
-                content.buttonStyle(.glass).overlay { bordure }
+                content.buttonStyle(.glass).tint(.primary).overlay { bordure }
             }
         } else if teinte != nil {
             content.buttonStyle(.borderedProminent)

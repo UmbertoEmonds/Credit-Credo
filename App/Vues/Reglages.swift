@@ -54,7 +54,8 @@ struct ReglagesVue: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("OK") { montantActif = false }
+                Button { montantActif = false } label: { Image(systemName: "keyboard.chevron.compact.down") }
+                    .accessibilityLabel("Masquer le clavier")
             }
         }
         .navigationTitle("Réglages")
@@ -78,11 +79,12 @@ struct ReglagesVue: View {
     }
 }
 
-private func jourLong(_ d: Date) -> String {
+/// Date longue en français ; le premier du mois s'écrit « 1er ».
+func jourLong(_ d: Date) -> String {
     let f = DateFormatter()
     f.locale = Locale(identifier: "fr_FR")
     f.timeZone = Depot.calendrier.timeZone
-    f.dateStyle = .long
+    f.dateFormat = Depot.calendrier.component(.day, from: d) == 1 ? "'1er' MMMM yyyy" : "d MMMM yyyy"
     return f.string(from: d)
 }
 
@@ -115,7 +117,7 @@ struct BudgetVue: View {
                         .focused($montantActif)
                     Text("€").foregroundStyle(.secondary)
                 }
-                Button("Enregistrer") { enregistrer() }
+                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
             }
             Section {
                 Button("Supprimer ce budget", role: .destructive) { confirmation = true }
@@ -126,9 +128,11 @@ struct BudgetVue: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
+            ToolbarItem(placement: .confirmationAction) { Button("Enregistrer") { enregistrer() } }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("OK") { montantActif = false }
+                Button { montantActif = false } label: { Image(systemName: "keyboard.chevron.compact.down") }
+                    .accessibilityLabel("Masquer le clavier")
             }
         }
         .navigationTitle("Budget du \(jourLong(budget.dateEffet))")

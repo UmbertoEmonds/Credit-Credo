@@ -157,11 +157,11 @@
 				};
 			};
 			buildConfigurationList = 7A441C2CE74CC47C683FD57A /* Build configuration list for PBXProject "CredoCredit" */;
-			developmentRegion = en;
+			developmentRegion = fr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				en,
+				fr,
 			);
 			mainGroup = 4BE7133890477EC4A02C5457;
 			minimizedProjectReferenceProxies = 1;

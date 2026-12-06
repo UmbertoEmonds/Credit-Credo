@@ -63,9 +63,11 @@ struct AjoutRapideVue: View {
             .groupeVerre()
             Text("Uber, Uber Eats, Deliveroo, achats en ligne : à saisir à la main")
                 .font(.caption).foregroundStyle(.secondary)
+            Spacer(minLength: 0)
             clavier
         }
-        .padding()
+        .padding([.horizontal, .bottom])
+        .frame(maxHeight: .infinity, alignment: .top)
         .retourHaptique(refus, succes: false)
         .alert("Erreur", isPresented: Binding(get: { erreur != nil }, set: { if !$0 { erreur = nil } })) {
             Button("OK", role: .cancel) {}

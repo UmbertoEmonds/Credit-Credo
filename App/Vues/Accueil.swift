@@ -25,6 +25,7 @@ struct AccueilVue: View {
             List {
                 Section { titre }
                     .listRowBackground(Color.clear).listRowSeparator(.hidden).listRowInsets(EdgeInsets())
+                    .listSectionSpacing(.compact)
                 Section { entete(etat) }
                 ForEach(groupes(periode), id: \.titre) { groupe in
                     Section(groupe.titre) {
@@ -80,7 +81,6 @@ struct AccueilVue: View {
             .font(.largeTitle.bold())
             .foregroundStyle(.primary)
             .accessibilityAddTraits(.isHeader)
-            .padding(.top, 8)
     }
 
     private func entete(_ etat: EtatPeriode) -> some View {
