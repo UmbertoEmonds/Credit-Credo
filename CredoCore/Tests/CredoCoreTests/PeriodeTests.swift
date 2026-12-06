@@ -77,3 +77,19 @@ import Foundation
     #expect(budgetMensuelEnVigueur(au: paris(2026, 12, 5, 0, 0), budgets: budgets) == 32000)
     #expect(budgetMensuelEnVigueur(au: paris(2026, 12, 5, 0, 0), budgets: budgets.reversed()) == 20000)
 }
+
+@Test func periodesDuMois() {
+    let longueurs = { (d: Date) in Periode.duMois(contenant: d).map { calendrierParis.dateComponents([.day], from: $0.debut, to: $0.fin).day! } }
+    let dec = Periode.duMois(contenant: paris(2026, 12, 6, 12, 0))
+    #expect(dec.map(\.index) == [1, 2, 3, 4])
+    #expect(dec.first?.debut == paris(2026, 12, 1, 0, 0) && dec.last?.fin == paris(2027, 1, 1, 0, 0))
+    #expect(longueurs(paris(2026, 12, 6, 12, 0)) == [8, 8, 8, 7])
+    #expect(longueurs(paris(2027, 2, 10, 12, 0)) == [7, 7, 7, 7])
+}
+
+@Test func periodesDuMoisDepuisUneDateEnMilieuDePeriode() {
+    let a = Periode.duMois(contenant: paris(2026, 12, 20, 15, 30))
+    #expect(a == Periode.duMois(contenant: paris(2026, 12, 1, 0, 0)))
+    #expect(a == Periode.duMois(contenant: paris(2026, 12, 31, 23, 59)))
+    #expect(a[2].contient(paris(2026, 12, 20, 15, 30)))
+}

@@ -26,7 +26,10 @@ struct AccueilVue: View {
                 Section { titre }
                     .listRowBackground(Color.clear).listRowSeparator(.hidden).listRowInsets(EdgeInsets())
                     .listSectionSpacing(.compact)
-                Section { entete(etat) }
+                Section {
+                    NavigationLink { MoisVue() } label: { entete(etat) }
+                        .accessibilityHint("Détail du mois")
+                }
                 ForEach(groupes(periode), id: \.titre) { groupe in
                     Section(groupe.titre) {
                         ForEach(groupe.depenses) { d in
@@ -120,14 +123,6 @@ struct AccueilVue: View {
         return f.string(from: d)
     }
 
-    private func couleurReste(_ niveau: NiveauReste) -> Color {
-        switch niveau {
-        case .confortable: .green
-        case .attention: .orange
-        case .critique: .red
-        }
-    }
-
     private func ligne(_ d: DepenseModele) -> some View {
         HStack {
             Image(systemName: categories.first { $0.nom == d.categorie }?.symbole ?? "questionmark.circle")
@@ -166,5 +161,14 @@ struct AccueilVue: View {
 
     private func supprimer(_ lot: [DepenseModele]) {
         do { try depot.supprimer(lot) } catch { erreur = "Suppression impossible : \(error.localizedDescription)" }
+    }
+}
+
+/// Couleur du reste selon son palier (accueil et détail du mois).
+func couleurReste(_ niveau: NiveauReste) -> Color {
+    switch niveau {
+    case .confortable: .green
+    case .attention: .orange
+    case .critique: .red
     }
 }

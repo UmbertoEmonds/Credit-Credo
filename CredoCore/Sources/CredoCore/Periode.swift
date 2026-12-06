@@ -37,6 +37,13 @@ public struct Periode: Equatable, Sendable {
         fatalError("inatteignable : la 4e période couvre la fin du mois")
     }
 
+    /// Les 4 périodes du mois qui contient `date`, dans l'ordre.
+    public static func duMois(contenant date: Date) -> [Periode] {
+        var periodes = [Periode.contenant(calendrierParis.date(from: calendrierParis.dateComponents([.year, .month], from: date))!)]
+        while periodes.count < 4 { periodes.append(periodes.last!.suivante) }
+        return periodes
+    }
+
     public func contient(_ date: Date) -> Bool {
         date >= debut && date < fin
     }

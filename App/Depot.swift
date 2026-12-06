@@ -79,10 +79,26 @@ struct Depot {
     }
 
     func etatPeriodeCourante(maintenant: Date = .now) -> EtatPeriode {
+        etatPeriode(Periode.contenant(maintenant))
+    }
+
+    func etatPeriode(_ periode: Periode) -> EtatPeriode {
         let comptes = comptesParCategorie()
-        return etatPeriode(Periode.contenant(maintenant),
-                           depenses: toutesLesDepenses().map { info($0, comptes: comptes) },
-                           budgets: budgetsDates())
+        return CredoCore.etatPeriode(periode,
+                                     depenses: toutesLesDepenses().map { info($0, comptes: comptes) },
+                                     budgets: budgetsDates())
+    }
+
+    /// Total par catégorie (EUR, catégories qui comptent pour le budget), du plus gros au plus petit.
+    /// Les remboursements (négatifs) sont déduits de leur catégorie.
+    func totauxParCategorie(_ periode: Periode) -> [(categorie: String, centimes: Int)] {
+        let comptes = comptesParCategorie()
+        var totaux: [String: Int] = [:]
+        for d in toutesLesDepenses() where periode.contient(d.date) && d.devise == "EUR" && (comptes[d.categorie] ?? true) {
+            totaux[d.categorie, default: 0] += d.centimes
+        }
+        return totaux.map { (categorie: $0.key, centimes: $0.value) }
+            .sorted { $0.centimes != $1.centimes ? $0.centimes > $1.centimes : $0.categorie < $1.categorie }
     }
 
     func depensesDeLaPeriode(maintenant: Date = .now) -> [DepenseModele] {
