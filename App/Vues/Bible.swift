@@ -25,6 +25,7 @@ struct BibleVue: View {
             case .temperance: TemperanceVue()
             }
         }
+        .fondVerre()
         .navigationTitle("Bible")
         .navigationBarTitleDisplayMode(.inline)
     }

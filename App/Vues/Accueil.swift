@@ -11,6 +11,7 @@ struct AccueilVue: View {
     @State private var erreur: String?
     @State private var evangile = ServiceAELF()
     @State private var bibleOuverte = false
+    @State private var enregistrements = 0
     @Environment(\.scenePhase) private var phase
 
     private var depot: Depot { Depot(contexte: contexte) }
@@ -22,7 +23,10 @@ struct AccueilVue: View {
         let periode = depot.depensesDeLaPeriode()
         NavigationStack {
             List {
-                Section { entete(etat) } header: { titre }
+                Section { titre }
+                    .listRowBackground(Color.clear).listRowSeparator(.hidden).listRowInsets(EdgeInsets())
+                    .listSectionSpacing(.compact)
+                Section { entete(etat) }
                 ForEach(groupes(periode), id: \.titre) { groupe in
                     Section(groupe.titre) {
                         ForEach(groupe.depenses) { d in
@@ -36,6 +40,7 @@ struct AccueilVue: View {
                 }
                 Section { CarteEvangile(service: evangile) { bibleOuverte = true } }
             }
+            .fondVerre()
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
@@ -55,6 +60,7 @@ struct AccueilVue: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { ajoutOuvert = true } label: { Image(systemName: "plus") }
+                        .boutonBarreVerre()
                         .accessibilityLabel("Ajouter une dépense")
                 }
             }
@@ -62,8 +68,10 @@ struct AccueilVue: View {
                 Button("OK", role: .cancel) {}
             } message: { Text(erreur ?? "") }
         }
+        .retourHaptique(enregistrements, succes: true)
         .sheet(isPresented: $ajoutOuvert) {
-            AjoutRapideVue(onTermine: { ajoutOuvert = false })
+            AjoutRapideVue(onTermine: { enregistrements += 1; ajoutOuvert = false },
+                           onAnnuler: { ajoutOuvert = false })
         }
     }
 
@@ -72,10 +80,7 @@ struct AccueilVue: View {
         (Text("Crédit") + Text(" & ").fontWeight(.light) + Text("Credo"))
             .font(.largeTitle.bold())
             .foregroundStyle(.primary)
-            .textCase(nil)
             .accessibilityAddTraits(.isHeader)
-            .listRowInsets(EdgeInsets())
-            .padding(.bottom, 8)
     }
 
     private func entete(_ etat: EtatPeriode) -> some View {
@@ -88,11 +93,13 @@ struct AccueilVue: View {
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .foregroundStyle(couleur)
                 .minimumScaleFactor(0.6).lineLimit(1)
+                .animationVerre(valeur: etat.reste)
             if etat.reste < 0 { Text("dépassé").font(.subheadline.bold()).foregroundStyle(.red) }
             Text("sur \(Montant.format(etat.budget)) · encore \(jours) \(jours > 1 ? "jours" : "jour")")
                 .font(.subheadline).foregroundStyle(.secondary)
             ProgressView(value: etat.budget > 0 ? min(max(Double(etat.depense) / Double(etat.budget), 0), 1) : (etat.depense > 0 ? 1 : 0))
                 .tint(couleur)
+                .animationVerre(valeur: etat.depense)
             if etat.aVerifier > 0 {
                 Text("dont \(Montant.format(etat.aVerifier)) à vérifier").font(.footnote).foregroundStyle(.orange)
             }

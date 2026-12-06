@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1CA05CF9C18FFA4DA7F33963 /* Depot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7194D9537D34A01AA168D04B /* Depot.swift */; };
+		1D2E4AA03766BA22700A2330 /* Verre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BD756F6DE9ACB636EB5EAA /* Verre.swift */; };
 		2D3D656EB9E7631B9E4F3306 /* ServiceAELF.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDAC41FDF8D1E62C57B666C8 /* ServiceAELF.swift */; };
 		35791A8CAA854AA74267D221 /* Bible.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2EEBA7E0834AF5E5E589E55 /* Bible.swift */; };
 		375FE788D79C8B3A496CEE59 /* CarteEvangile.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */; };
@@ -24,6 +25,7 @@
 
 /* Begin PBXFileReference section */
 		1F87D890E71A688AC9F32880 /* Signature.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signature.xcconfig; sourceTree = "<group>"; };
+		35BD756F6DE9ACB636EB5EAA /* Verre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Verre.swift; sourceTree = "<group>"; };
 		4D7A90388531A6B5C13F94A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredoCreditApp.swift; sourceTree = "<group>"; };
 		4F4C1C54ECB457B8DF7C5182 /* CredoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CredoCore; path = CredoCore; sourceTree = SOURCE_ROOT; };
@@ -63,6 +65,7 @@
 				5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */,
 				5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */,
 				817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */,
+				35BD756F6DE9ACB636EB5EAA /* Verre.swift */,
 			);
 			path = Vues;
 			sourceTree = "<group>";
@@ -154,11 +157,11 @@
 				};
 			};
 			buildConfigurationList = 7A441C2CE74CC47C683FD57A /* Build configuration list for PBXProject "CredoCredit" */;
-			developmentRegion = en;
+			developmentRegion = fr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				en,
+				fr,
 			);
 			mainGroup = 4BE7133890477EC4A02C5457;
 			minimizedProjectReferenceProxies = 1;
@@ -202,6 +205,7 @@
 				C9022DCA883862F7DDC20F4D /* Reglages.swift in Sources */,
 				5AFAE42A421A867A16D46578 /* SauvegardeSection.swift in Sources */,
 				2D3D656EB9E7631B9E4F3306 /* ServiceAELF.swift in Sources */,
+				1D2E4AA03766BA22700A2330 /* Verre.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
