@@ -15,6 +15,7 @@ public enum Montant {
     /// Analyse une saisie (virgule ou point) en centimes. nil si non numérique ou égale à 0.
     public static func analyser(_ saisie: String) -> Int? {
         let texte = saisie.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
+        guard texte.wholeMatch(of: /-?[0-9]+(\.[0-9]*)?/) != nil else { return nil }
         guard let valeur = Decimal(string: texte, locale: Locale(identifier: "en_US_POSIX")) else { return nil }
         var centimes = valeur * 100
         var arrondi = Decimal()

@@ -14,4 +14,7 @@ import Testing
     #expect(Montant.analyser("3.20") == 320)
     #expect(Montant.analyser("abc") == nil)
     #expect(Montant.analyser("0") == nil)
+    #expect(Montant.analyser("12abc") == nil)
+    #expect(Montant.analyser("12,5,3") == nil)
+    #expect(Montant.analyser("-5") == -500)
 }
