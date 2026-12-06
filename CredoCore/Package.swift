@@ -9,6 +9,6 @@ let package = Package(
     ],
     targets: [
         .target(name: "CredoCore", resources: [.process("Resources")]),
-        .testTarget(name: "CredoCoreTests", dependencies: ["CredoCore"])
+        .testTarget(name: "CredoCoreTests", dependencies: ["CredoCore"], resources: [.copy("Fixtures")])
     ]
 )

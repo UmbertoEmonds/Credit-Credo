@@ -34,3 +34,9 @@ func sauvegardeTest(version: Int = Sauvegarde.versionActuelle,
     Sauvegarde(version: version, creeLe: paris(2026, 12, 9, 8, 0), depenses: depenses,
                categories: Defauts.categories, regles: Defauts.regles, budgets: Defauts.budgets)
 }
+
+/// Charge un fichier du dossier Fixtures des ressources de test.
+func fixture(_ nom: String) -> Data {
+    let url = Bundle.module.resourceURL!.appendingPathComponent("Fixtures").appendingPathComponent(nom)
+    return try! Data(contentsOf: url)
+}
