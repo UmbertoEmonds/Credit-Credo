@@ -60,7 +60,7 @@ struct SauvegardeSection: View {
         } header: {
             Text("Sauvegarde")
         } footer: {
-            Text("L'app expire tous les 7 jours : exportez régulièrement vers Fichiers ou iCloud Drive.")
+            Text("L'app expire tous les 7 jours : exporte régulièrement vers Fichiers ou iCloud Drive.")
         }
         .fileExporter(isPresented: $exportEnCours, document: document, contentType: .json,
                       defaultFilename: nomFichier) { resultat in
@@ -103,6 +103,7 @@ struct SauvegardeSection: View {
     private func lire(_ resultat: Result<URL, Error>) {
         switch resultat {
         case .failure(let e):
+            if (e as? CocoaError)?.code == .userCancelled { return }
             message = "Fichier illisible ou incomplet (\(e.localizedDescription))"
         case .success(let url):
             let acces = url.startAccessingSecurityScopedResource()
@@ -117,6 +118,7 @@ struct SauvegardeSection: View {
             } catch {
                 switch error {
                 case .illisible: message = "Fichier illisible ou incomplet"
+                case .ancienneVersion: message = "Sauvegarde d'une ancienne version de l'appli (budgets hebdomadaires) : non importable"
                 case .versionNonSupportee(let v): message = "Sauvegarde créée par une version plus récente (v\(v))"
                 case .incoherente(let m): message = m
                 }
@@ -130,7 +132,7 @@ struct SauvegardeSection: View {
         do {
             try depot.remplacerTout(par: s)
         } catch {
-            message = "Restauration impossible, vos données sont intactes : \(error.localizedDescription)"
+            message = "Restauration impossible, tes données sont intactes : \(error.localizedDescription)"
         }
     }
 }

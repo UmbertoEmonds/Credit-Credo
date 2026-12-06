@@ -2,10 +2,27 @@ import Foundation
 import SwiftData
 import CredoCore
 
+enum ErreurDepot: LocalizedError {
+    case dernierBudget
+
+    var errorDescription: String? {
+        switch self {
+        case .dernierBudget: "Il faut garder au moins un budget."
+        }
+    }
+}
+
 /// Accès aux données : toute lecture/écriture SwiftData de l'app passe par ici.
 @MainActor
 struct Depot {
     let contexte: ModelContext
+
+    /// Calendrier grégorien en Europe/Paris, partagé par les écrans.
+    nonisolated static let calendrier: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Paris")!
+        return c
+    }()
 
     /// Clé `UserDefaults` de la dernière capture Apple Pay (relue par les tâches suivantes).
     static let cleDerniereCaptureApplePay = "derniereCaptureApplePay"
@@ -61,16 +78,16 @@ struct Depot {
         return nouvelle
     }
 
-    func etatSemaineCourante(maintenant: Date = .now) -> EtatSemaine {
+    func etatPeriodeCourante(maintenant: Date = .now) -> EtatPeriode {
         let comptes = comptesParCategorie()
-        return etatSemaine(Semaine.contenant(maintenant),
+        return etatPeriode(Periode.contenant(maintenant),
                            depenses: toutesLesDepenses().map { info($0, comptes: comptes) },
                            budgets: budgetsDates())
     }
 
-    func depensesDeLaSemaine(maintenant: Date = .now) -> [DepenseModele] {
-        let semaine = Semaine.contenant(maintenant)
-        return depenses(entre: semaine.debut, et: semaine.fin).filter { semaine.contient($0.date) }
+    func depensesDeLaPeriode(maintenant: Date = .now) -> [DepenseModele] {
+        let periode = Periode.contenant(maintenant)
+        return depenses(entre: periode.debut, et: periode.fin).filter { periode.contient($0.date) }
     }
 
     func exporter() throws -> Sauvegarde {
@@ -149,6 +166,19 @@ struct Depot {
     func ajouterBudget(centimes: Int, dateEffet: Date) throws {
         budgets().filter { $0.dateEffet == dateEffet }.forEach { contexte.delete($0) }
         contexte.insert(BudgetModele(BudgetDate(centimes: centimes, dateEffet: dateEffet)))
+        try enregistrerModifications()
+    }
+
+    /// Correction du montant : vaut aussi pour les périodes déjà commencées que ce budget couvre.
+    func modifierBudget(_ b: BudgetModele, centimes: Int) throws {
+        b.centimes = centimes
+        try enregistrerModifications()
+    }
+
+    /// Refuse de supprimer le dernier budget restant.
+    func supprimerBudget(_ b: BudgetModele) throws {
+        guard budgets().count > 1 else { throw ErreurDepot.dernierBudget }
+        contexte.delete(b)
         try enregistrerModifications()
     }
 

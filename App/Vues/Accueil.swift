@@ -15,12 +15,12 @@ struct AccueilVue: View {
     var body: some View {
         // Les @Query ci-dessus relancent ce corps après tout enregistrement : on relit l'état via le dépôt.
         let _ = (toutes.count, budgets.count)
-        let etat = depot.etatSemaineCourante()
-        let semaine = depot.depensesDeLaSemaine()
+        let etat = depot.etatPeriodeCourante()
+        let periode = depot.depensesDeLaPeriode()
         NavigationStack {
             List {
                 Section { entete(etat) } header: { titre }
-                ForEach(groupes(semaine), id: \.titre) { groupe in
+                ForEach(groupes(periode), id: \.titre) { groupe in
                     Section(groupe.titre) {
                         ForEach(groupe.depenses) { d in
                             NavigationLink(value: d) { ligne(d) }
@@ -28,8 +28,8 @@ struct AccueilVue: View {
                         .onDelete { indices in supprimer(indices.map { groupe.depenses[$0] }) }
                     }
                 }
-                if semaine.isEmpty {
-                    Section { Text("Aucune dépense cette semaine").foregroundStyle(.secondary) }
+                if periode.isEmpty {
+                    Section { Text("Aucune dépense sur cette période").foregroundStyle(.secondary) }
                 }
             }
             .navigationTitle("")
@@ -65,11 +65,12 @@ struct AccueilVue: View {
             .padding(.bottom, 8)
     }
 
-    private func entete(_ etat: EtatSemaine) -> some View {
-        let jours = Semaine.contenant(.now).joursRestants(depuis: .now)
+    private func entete(_ etat: EtatPeriode) -> some View {
+        let courante = Periode.contenant(.now)
+        let jours = courante.joursRestants(depuis: .now)
         let couleur = couleurReste(niveauReste(reste: etat.reste, budget: etat.budget))
         return VStack(alignment: .leading, spacing: 6) {
-            Text("Reste cette semaine").font(.subheadline).foregroundStyle(.secondary)
+            Text("Reste jusqu'au \(jourMois(courante.dernierJour))").font(.subheadline).foregroundStyle(.secondary)
             Text(Montant.format(etat.reste))
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .foregroundStyle(couleur)
@@ -89,6 +90,14 @@ struct AccueilVue: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private func jourMois(_ d: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "fr_FR")
+        f.timeZone = Depot.calendrier.timeZone
+        f.dateFormat = "d MMMM"
+        return f.string(from: d)
     }
 
     private func couleurReste(_ niveau: NiveauReste) -> Color {
@@ -120,8 +129,7 @@ struct AccueilVue: View {
     private struct Groupe { let titre: String; let depenses: [DepenseModele] }
 
     private func groupes(_ depenses: [DepenseModele]) -> [Groupe] {
-        var c = Calendar(identifier: .gregorian)
-        c.timeZone = TimeZone(identifier: "Europe/Paris")!
+        let c = Depot.calendrier
         let f = DateFormatter()
         f.locale = Locale(identifier: "fr_FR")
         f.timeZone = c.timeZone
