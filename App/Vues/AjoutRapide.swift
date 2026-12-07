@@ -35,7 +35,7 @@ struct AjoutRapideVue: View {
 
     private var contenu: some View {
         VStack(spacing: 12) {
-            Text("\(remboursement ? "−" : "")\(saisie.isEmpty ? "0" : saisie) €")
+            Text("\(remboursement && (centimes ?? 0) != 0 ? "−" : "")\(saisie.isEmpty ? "0" : saisie) €")
                 .font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(remboursement ? .green : .primary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -47,7 +47,7 @@ struct AjoutRapideVue: View {
             }
             .padding(.horizontal)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                 ForEach(grille, id: \.nom) { cat in
                     Button { valider(cat) } label: {
                         VStack(spacing: 4) {
@@ -61,8 +61,6 @@ struct AjoutRapideVue: View {
                 }
             }
             .groupeVerre()
-            Text("Uber, Uber Eats, Deliveroo, achats en ligne : à saisir à la main")
-                .font(.caption).foregroundStyle(.secondary)
             Spacer(minLength: 0)
             clavier
         }
@@ -100,7 +98,8 @@ struct AjoutRapideVue: View {
             if let i = saisie.firstIndex(of: ","), saisie.distance(from: i, to: saisie.endIndex) > 2 { return }
             // Au plus autant de chiffres avant la virgule que le plafond (4 : max 9 999,99 €).
             if !saisie.contains(","), saisie.count >= String(Montant.plafond / 100).count { return }
-            saisie += t
+            // Un zéro seul est remplacé : « 5 € » et non « 05 € ».
+            if saisie == "0" { saisie = t } else { saisie += t }
         }
     }
 
