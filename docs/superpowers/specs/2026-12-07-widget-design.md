@@ -148,6 +148,8 @@ Petit (écran d'accueil)      Rectangulaire (verrouillé)   En ligne (verrouill�
 - Montant et barre marqués **`privacySensitive`** sur les trois formats (petit widget compris, pour StandBy) :
   masqués tant que l'iPhone est verrouillé (Face ID les révèle, comme le contenu des notifications). « Reste » et
   « encore N j » restent visibles.
+- Sur le widget en ligne (au-dessus de l'horloge), toute la ligne est masquée tant que l'iPhone est verrouillé,
+  car le système l'affiche comme un seul texte.
 - L'écran d'accueil affiche le montant (comportement système : il n'est visible qu'iPhone déverrouillé).
 
 ### Toucher

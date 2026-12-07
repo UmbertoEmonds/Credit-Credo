@@ -103,7 +103,11 @@ struct VueReste: View {
 
     private func rectangulaire(reste: Int, budget: Int, depense: Int, jours: Int) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("Reste · \(Montant.format(reste))").font(.headline).lineLimit(1).widgetAccentable().privacySensitive()
+            HStack(spacing: 0) {
+                Text("Reste · ")
+                Text(Montant.format(reste)).privacySensitive()
+            }
+            .font(.headline).lineLimit(1).widgetAccentable()
             ProgressView(value: ratioDepense(depense: depense, budget: budget)).privacySensitive()
             Text(texteJours(jours)).font(.caption)
         }

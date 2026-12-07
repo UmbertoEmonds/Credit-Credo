@@ -78,7 +78,7 @@ targets:
         # Swift 5 : évite la concurrence stricte de Swift 6, encore pénible avec SwiftData et App Intents.
         SWIFT_VERSION: "5.0"
 
-  # Extension WidgetKit : même signature que l'appli, et le même App Group pour partager des données plus tard.
+  # Extension WidgetKit : même signature que l'appli, et le même App Group, par lequel le widget lit la base de l'appli.
   CredoCreditWidget:
     type: app-extension
     platform: iOS
