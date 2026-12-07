@@ -47,9 +47,13 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: "Crédit & Credo"
-        CFBundleShortVersionString: "1.0.1"
+        CFBundleShortVersionString: "1.1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
+        CFBundleURLTypes:
+          - CFBundleURLName: app.credocredit.perso
+            CFBundleURLSchemes:
+              - credocredit
         UIApplicationShortcutItems:
           - UIApplicationShortcutItemType: app.credocredit.ajouter
             UIApplicationShortcutItemTitle: Ajouter une dépense
@@ -80,6 +84,9 @@ targets:
     platform: iOS
     sources:
       - path: Widget
+      - path: App/Modeles.swift
+      - path: App/Depot.swift
+      - path: App/AffichageReste.swift
     dependencies:
       - package: CredoCore
     entitlements:
@@ -91,7 +98,7 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: "Crédit & Credo"
-        CFBundleShortVersionString: "1.0.1"
+        CFBundleShortVersionString: "1.1.0"
         CFBundleVersion: "1"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
