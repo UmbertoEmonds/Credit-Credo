@@ -6,3 +6,6 @@ xcuserdata/
 .swiftpm/
 .build/
 Config/Signature.local.xcconfig
+
+# Documents personnels (revenus, charges) : jamais versionnés
+docs/prive/
