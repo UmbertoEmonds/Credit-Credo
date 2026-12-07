@@ -26,7 +26,9 @@ toucher = ouvrir l'appli au bon endroit ; aperçu de galerie réaliste ; prise e
 ## Objectifs
 
 1. Widget **petit** (`systemSmall`) sur l'écran d'accueil.
-2. Widgets d'écran verrouillé **rectangulaire** (`accessoryRectangular`) et **en ligne** (`accessoryInline`).
+2. Widgets d'écran verrouillé **rectangulaire** (`accessoryRectangular`), **rond** (`accessoryCircular`, ajouté en
+   1.2.0 : le rectangulaire n'occupe que la moitié de la zone, l'auteur voulait la remplir) et **en ligne**
+   (`accessoryInline`). Le rond affiche un anneau qui se vide et le reste en euros entiers arrondis vers le bas.
 3. Chiffres **identiques** à la carte « Reste jusqu'au … » de l'accueil.
 4. À jour **sans ouvrir l'appli** : changement de jour, de période et de mois.
 5. Mis à jour **tout de suite** après un ajout, une modification, une suppression, un changement de budget ou une
