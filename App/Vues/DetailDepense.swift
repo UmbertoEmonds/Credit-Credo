@@ -37,7 +37,7 @@ struct DetailDepenseVue: View {
                     .focused($montantActif)
                 Toggle("Remboursement", isOn: $remboursement)
                 if raison == .deviseEtrangere {
-                    Text("Devise étrangère : corrigez le montant en euros puis convertissez.")
+                    Text("Devise étrangère : corrige le montant en euros puis convertis-le.")
                         .font(.footnote).foregroundStyle(.orange)
                 }
             }
@@ -90,7 +90,8 @@ struct DetailDepenseVue: View {
     }
 
     private func enregistrer(convertir: Bool = false) {
-        guard let c = Montant.analyser(saisie) else {
+        // Le plafond est en euros : il ne s'applique pas à un montant qui reste en devise étrangère.
+        guard let c = Montant.analyser(saisie), abs(c) <= Montant.plafond || (devise != "EUR" && !convertir) else {
             erreur = "Montant invalide."
             return
         }

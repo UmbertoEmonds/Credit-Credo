@@ -47,6 +47,7 @@ public enum Defauts {
             ("Shopping et loisirs", "gamecontroller", 100, true, true),
             ("Retraits d'espèces", "banknote", nil, true, true),
             ("Santé", "cross.case", nil, true, true),
+            ("Autre", "ellipsis.circle", nil, true, true),
             (aClasser, "questionmark.circle", nil, true, false),
             ("Loyer", "house", nil, false, false),
             ("Virements internes", "arrow.left.arrow.right", nil, false, false),

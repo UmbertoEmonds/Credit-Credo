@@ -12,13 +12,14 @@ struct AccueilVue: View {
     @State private var evangile = ServiceAELF()
     @State private var bibleOuverte = false
     @State private var enregistrements = 0
+    @State private var jours = 0
     @Environment(\.scenePhase) private var phase
 
     private var depot: Depot { Depot(contexte: contexte) }
 
     var body: some View {
         // Les @Query ci-dessus relancent ce corps après tout enregistrement : on relit l'état via le dépôt.
-        let _ = (toutes.count, budgets.count)
+        let _ = (toutes.count, budgets.count, jours)
         let etat = depot.etatPeriodeCourante()
         let periode = depot.depensesDeLaPeriode()
         NavigationStack {
@@ -30,7 +31,7 @@ struct AccueilVue: View {
                     NavigationLink { MoisVue() } label: { entete(etat) }
                         .accessibilityHint("Détail du mois")
                 }
-                ForEach(groupes(periode), id: \.titre) { groupe in
+                ForEach(groupes(periode), id: \.jour) { groupe in
                     Section(groupe.titre) {
                         ForEach(groupe.depenses) { d in
                             NavigationLink(value: d) { ligne(d) }
@@ -49,6 +50,10 @@ struct AccueilVue: View {
             .navigationDestination(for: DepenseModele.self) { DetailDepenseVue(depense: $0) }
             .navigationDestination(isPresented: $bibleOuverte) { BibleVue(service: evangile, onglet: .evangile) }
             .task { await evangile.charger() }
+            .onReceive(Depot.changementDeJour) { _ in
+                jours += 1
+                Task { await evangile.charger() }
+            }
             .onChange(of: phase) { _, nouvelle in
                 if nouvelle == .active { Task { await evangile.charger() } }
             }
@@ -141,7 +146,7 @@ struct AccueilVue: View {
         }
     }
 
-    private struct Groupe { let titre: String; let depenses: [DepenseModele] }
+    private struct Groupe { let jour: Date; let titre: String; let depenses: [DepenseModele] }
 
     private func groupes(_ depenses: [DepenseModele]) -> [Groupe] {
         let c = Depot.calendrier
@@ -155,7 +160,7 @@ struct AccueilVue: View {
             if c.isDateInToday(jour) { titre = "Aujourd'hui" }
             else if c.isDateInYesterday(jour) { titre = "Hier" }
             else { titre = f.string(from: jour).capitalized(with: f.locale) }
-            return Groupe(titre: titre, depenses: parJour[jour]!.sorted { $0.date > $1.date })
+            return Groupe(jour: jour, titre: titre, depenses: parJour[jour]!.sorted { $0.date > $1.date })
         }
     }
 

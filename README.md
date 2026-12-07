@@ -32,7 +32,7 @@
 
 ## Stack
 
-- SwiftUI, SwiftData, Swift 6, iOS 17 minimum
+- SwiftUI, SwiftData, Swift 6 (mode de langage 5), iOS 17 minimum
 - `CredoCore`: a local Swift package with the pure logic (periods, budgets, backup, Gospel parsing), tested with Swift Testing
 - Project generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `project.yml`
 - No third-party dependency. The only network call is a read-only request to `api.aelf.org`.

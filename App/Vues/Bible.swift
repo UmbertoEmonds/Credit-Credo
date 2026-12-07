@@ -91,11 +91,14 @@ private struct EvangileVue: View {
 }
 
 private struct TemperanceVue: View {
+    @State private var jours = 0
+
     private var passage: PassageBiblique {
         passageDuJour(.now, parmi: Temperance.passages, depart: Temperance.depart)
     }
 
     var body: some View {
+        let _ = jours
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 PassageContenu(passage: passage)
@@ -108,6 +111,7 @@ private struct TemperanceVue: View {
             .padding(.horizontal)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .onReceive(Depot.changementDeJour) { _ in jours += 1 }
     }
 }
 

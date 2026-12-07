@@ -17,6 +17,8 @@ import Testing
     #expect(Montant.analyser("12abc") == nil)
     #expect(Montant.analyser("12,5,3") == nil)
     #expect(Montant.analyser("-5") == -500)
+    #expect(Montant.analyser(",5") == 50)
+    #expect(Montant.analyser("99999999999999999999999") == nil)
 }
 
 @Test func saisieModifiable() {
