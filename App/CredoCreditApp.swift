@@ -50,7 +50,7 @@ struct CredoCreditApp: App {
             fatalError("Impossible d'ouvrir la base de données : \(error)")
         }
         do {
-            try Depot(contexte: conteneur.mainContext).amorcerSiVide()
+            try Depot(contexte: conteneur.mainContext).amorcer()
         } catch {
             fatalError("Impossible d'initialiser les données par défaut : \(error)")
         }

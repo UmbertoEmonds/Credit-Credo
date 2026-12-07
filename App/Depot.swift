@@ -36,14 +36,18 @@ struct Depot {
     /// Clé `UserDefaults` de la dernière sauvegarde JSON réellement exportée (relue par la tâche 9).
     static let cleDerniereSauvegarde = "derniereSauvegarde"
 
-    /// Insère les valeurs par défaut uniquement si aucune catégorie n'existe : un second lancement ne duplique rien.
-    /// Un échec de lecture ou d'écriture est remonté : on ne sème jamais sur la foi d'un comptage raté.
-    func amorcerSiVide() throws {
-        let existantes = try contexte.fetchCount(FetchDescriptor<CategorieModele>())
-        guard existantes == 0 else { return }
-        Defauts.categories.forEach { contexte.insert(CategorieModele($0)) }
-        Defauts.regles.forEach { contexte.insert(RegleModele($0)) }
-        Defauts.budgets.forEach { contexte.insert(BudgetModele($0)) }
+    /// Base vide : insère toutes les valeurs par défaut. Sinon, ajoute seulement les catégories par défaut
+    /// absentes (« Autre », arrivée après la v1.0) : un second lancement ne duplique rien.
+    /// Un échec de lecture ou d'écriture est remonté : on ne sème jamais sur la foi d'une lecture ratée.
+    func amorcer() throws {
+        let existantes = Set(try contexte.fetch(FetchDescriptor<CategorieModele>()).map(\.nom))
+        if existantes.isEmpty {
+            Defauts.regles.forEach { contexte.insert(RegleModele($0)) }
+            Defauts.budgets.forEach { contexte.insert(BudgetModele($0)) }
+        }
+        let manquantes = Defauts.categories.filter { !existantes.contains($0.nom) }
+        guard !manquantes.isEmpty else { return }
+        manquantes.forEach { contexte.insert(CategorieModele($0)) }
         do { try contexte.save() } catch {
             contexte.rollback()
             throw error
@@ -143,6 +147,7 @@ struct Depot {
         do {
             try vider()
             try inserer(s)
+            try amorcer()
         } catch {
             contexte.rollback()
             try? vider()

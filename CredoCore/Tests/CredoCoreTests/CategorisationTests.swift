@@ -27,7 +27,7 @@ func categorisationDesLibelles(libelle: String, attendu: String) {
 @Test func grilleRapide() {
     #expect(Defauts.categories.filter(\.dansGrille).map(\.nom) ==
         ["Courses", "Snacks semaine", "Restos et bars", "Livraison", "VTC et transports",
-         "Shopping et loisirs", "Retraits d'espèces", "Santé"])
+         "Shopping et loisirs", "Retraits d'espèces", "Santé", "Autre"])
 }
 
 @Test func toutesLesReglesPointentVersUneCategorieExistante() {

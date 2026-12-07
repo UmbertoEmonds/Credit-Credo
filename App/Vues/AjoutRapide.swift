@@ -47,7 +47,7 @@ struct AjoutRapideVue: View {
             }
             .padding(.horizontal)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                 ForEach(grille, id: \.nom) { cat in
                     Button { valider(cat) } label: {
                         VStack(spacing: 4) {
@@ -61,8 +61,6 @@ struct AjoutRapideVue: View {
                 }
             }
             .groupeVerre()
-            Text("Uber, Uber Eats, Deliveroo, achats en ligne : à saisir à la main")
-                .font(.caption).foregroundStyle(.secondary)
             Spacer(minLength: 0)
             clavier
         }
