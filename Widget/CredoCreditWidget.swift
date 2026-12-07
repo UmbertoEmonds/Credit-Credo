@@ -67,6 +67,7 @@ struct VueReste: View {
             case .etat(let reste, let budget, let depense, let jours):
                 switch famille {
                 case .accessoryInline: enLigne(reste: reste, jours: jours)
+                case .accessoryCircular: rond(reste: reste, budget: budget, depense: depense)
                 case .accessoryRectangular: rectangulaire(reste: reste, budget: budget, depense: depense, jours: jours)
                 default: petit(reste: reste, budget: budget, depense: depense, jours: jours)
                 }
@@ -113,6 +114,18 @@ struct VueReste: View {
         }
     }
 
+    /// Anneau qui se vide au fil des dépenses, euros entiers au centre (« 34,73 € » n'y tient pas).
+    private func rond(reste: Int, budget: Int, depense: Int) -> some View {
+        Gauge(value: 1 - ratioDepense(depense: depense, budget: budget)) {
+            Text("Reste")
+        } currentValueLabel: {
+            Text(Montant.euros(reste)).minimumScaleFactor(0.5).privacySensitive()
+        }
+        .gaugeStyle(.accessoryCircularCapacity)
+        .widgetAccentable()
+        .privacySensitive()
+    }
+
     private func enLigne(reste: Int, jours: Int) -> some View {
         Text("\(Montant.format(reste)) · \(jours) j").privacySensitive()
     }
@@ -125,7 +138,7 @@ struct CredoCreditWidget: Widget {
         }
         .configurationDisplayName("Reste")
         .description("Ce qu'il te reste jusqu'à la fin de la période.")
-        .supportedFamilies([.systemSmall, .accessoryRectangular, .accessoryInline])
+        .supportedFamilies([.systemSmall, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
 
