@@ -45,7 +45,7 @@ struct CredoCreditApp: App {
 
     init() {
         do {
-            conteneur = try ModelContainer.credoCredit()
+            conteneur = try Stockage.ouvrir()
         } catch {
             fatalError("Impossible d'ouvrir la base de données : \(error)")
         }

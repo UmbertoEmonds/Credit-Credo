@@ -16,6 +16,7 @@
 		375FE788D79C8B3A496CEE59 /* CarteEvangile.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */; };
 		3C4D32C31CD44A2533912268 /* DetailDepense.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */; };
 		472FF763718641A82D6BCAF3 /* CredoCreditApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */; };
+		4BD0AAF112DEF9A80BC194B7 /* Stockage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B94151258DC3DFF0C10EE70 /* Stockage.swift */; };
 		4E042E2F13EAD1F7B5B25A87 /* CredoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3EEC29EF9EABF4F9129C0E84 /* CredoCore */; };
 		5AFAE42A421A867A16D46578 /* SauvegardeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */; };
 		728C44A10C9C4A335FF8468B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4D7A90388531A6B5C13F94A0 /* Assets.xcassets */; };
@@ -69,6 +70,7 @@
 		813FFBAACD52E278D6664320 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SauvegardeSection.swift; sourceTree = "<group>"; };
 		87C11AFD2E3F415FB69D5E1D /* CredoCreditWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CredoCreditWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B94151258DC3DFF0C10EE70 /* Stockage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stockage.swift; sourceTree = "<group>"; };
 		A8049ECE65D486F642BD4951 /* Modeles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modeles.swift; sourceTree = "<group>"; };
 		AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarteEvangile.swift; sourceTree = "<group>"; };
 		BCE82684E41C1D56502384D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -145,6 +147,7 @@
 				BCE82684E41C1D56502384D1 /* Info.plist */,
 				A8049ECE65D486F642BD4951 /* Modeles.swift */,
 				EDAC41FDF8D1E62C57B666C8 /* ServiceAELF.swift */,
+				9B94151258DC3DFF0C10EE70 /* Stockage.swift */,
 				36A56F86568283565DFBF6A0 /* Vues */,
 			);
 			path = App;
@@ -300,6 +303,7 @@
 				C9022DCA883862F7DDC20F4D /* Reglages.swift in Sources */,
 				5AFAE42A421A867A16D46578 /* SauvegardeSection.swift in Sources */,
 				2D3D656EB9E7631B9E4F3306 /* ServiceAELF.swift in Sources */,
+				4BD0AAF112DEF9A80BC194B7 /* Stockage.swift in Sources */,
 				1D2E4AA03766BA22700A2330 /* Verre.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

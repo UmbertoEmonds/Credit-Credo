@@ -36,3 +36,12 @@ import Foundation
     #expect(d.first == paris(2026, 12, 9, 0, 0))
     #expect(Set(d).count == d.count)
 }
+
+@Test func decisionDuStockage() {
+    #expect(decisionStockage(marqueurPose: true,  groupeVide: false, ancienneVide: false) == .groupe)
+    #expect(decisionStockage(marqueurPose: true,  groupeVide: true,  ancienneVide: false) == .groupe)   // jamais de repli après succès
+    #expect(decisionStockage(marqueurPose: false, groupeVide: true,  ancienneVide: false) == .migrer)
+    #expect(decisionStockage(marqueurPose: false, groupeVide: true,  ancienneVide: true)  == .groupe)   // installation neuve
+    #expect(decisionStockage(marqueurPose: false, groupeVide: false, ancienneVide: false) == .ancienne) // état imprévu : ne rien écraser
+    #expect(decisionStockage(marqueurPose: false, groupeVide: false, ancienneVide: true)  == .groupe)
+}

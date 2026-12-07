@@ -83,11 +83,21 @@ final class BudgetModele {
 }
 
 extension ModelContainer {
-    /// Base figée dans le bac à sable de l'app. Sans `groupContainer: .none`, SwiftData (`.automatic`)
-    /// ouvrirait une base neuve dans l'App Group dès que l'entitlement existe : les dépenses sembleraient perdues.
+    private static var schemaCredo: Schema {
+        Schema([DepenseModele.self, CategorieModele.self, RegleModele.self, BudgetModele.self])
+    }
+
+    /// Base dans l'App Group : le widget la lit. Sans identifiant explicite, SwiftData (`.automatic`)
+    /// choisirait seul l'emplacement ; on le fixe pour que l'appli et le widget ouvrent le même fichier.
     static func credoCredit() throws -> ModelContainer {
-        let schema = Schema([DepenseModele.self, CategorieModele.self, RegleModele.self, BudgetModele.self])
-        let configuration = ModelConfiguration(schema: schema, groupContainer: .none)
-        return try ModelContainer(for: schema, configurations: [configuration])
+        let configuration = ModelConfiguration(schema: schemaCredo,
+                                               groupContainer: .identifier("group.app.credocredit.perso"))
+        return try ModelContainer(for: schemaCredo, configurations: [configuration])
+    }
+
+    /// Ancienne base, figée dans le bac à sable de l'app (`.none`) : source de la migration, jamais modifiée.
+    static func ancienneBase() throws -> ModelContainer {
+        let configuration = ModelConfiguration(schema: schemaCredo, groupContainer: .none)
+        return try ModelContainer(for: schemaCredo, configurations: [configuration])
     }
 }
