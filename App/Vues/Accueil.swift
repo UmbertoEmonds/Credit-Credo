@@ -103,9 +103,9 @@ struct AccueilVue: View {
                 .minimumScaleFactor(0.6).lineLimit(1)
                 .animationVerre(valeur: etat.reste)
             if etat.reste < 0 { Text("dépassé").font(.subheadline.bold()).foregroundStyle(.red) }
-            Text("sur \(Montant.format(etat.budget)) · encore \(jours) \(jours > 1 ? "jours" : "jour")")
+            Text("sur \(Montant.format(etat.budget)) · \(texteJours(jours))")
                 .font(.subheadline).foregroundStyle(.secondary)
-            ProgressView(value: etat.budget > 0 ? min(max(Double(etat.depense) / Double(etat.budget), 0), 1) : (etat.depense > 0 ? 1 : 0))
+            ProgressView(value: ratioDepense(depense: etat.depense, budget: etat.budget))
                 .tint(couleur)
                 .animationVerre(valeur: etat.depense)
             if etat.aVerifier > 0 {
@@ -166,14 +166,5 @@ struct AccueilVue: View {
 
     private func supprimer(_ lot: [DepenseModele]) {
         do { try depot.supprimer(lot) } catch { erreur = "Suppression impossible : \(error.localizedDescription)" }
-    }
-}
-
-/// Couleur du reste selon son palier (accueil et détail du mois).
-func couleurReste(_ niveau: NiveauReste) -> Color {
-    switch niveau {
-    case .confortable: .green
-    case .attention: .orange
-    case .critique: .red
     }
 }
