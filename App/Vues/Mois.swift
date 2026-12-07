@@ -8,12 +8,13 @@ struct MoisVue: View {
     @Query private var toutes: [DepenseModele]
     @Query private var budgetsModeles: [BudgetModele]
     @Query(sort: \CategorieModele.ordre) private var categories: [CategorieModele]
+    @State private var jours = 0
 
     private var depot: Depot { Depot(contexte: contexte) }
 
     var body: some View {
         // Les @Query relancent ce corps après tout enregistrement : on relit l'état via le dépôt.
-        let _ = (toutes.count, budgetsModeles.count)
+        let _ = (toutes.count, budgetsModeles.count, jours)
         let maintenant = Date.now
         let courante = Periode.contenant(maintenant)
         let totaux = depot.totauxParCategorie(courante)
@@ -49,6 +50,7 @@ struct MoisVue: View {
         }
         .fondVerre()
         .navigationTitle(titreMois(maintenant))
+        .onReceive(Depot.changementDeJour) { _ in jours += 1 }
         .navigationBarTitleDisplayMode(.inline)
     }
 

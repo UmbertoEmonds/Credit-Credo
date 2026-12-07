@@ -35,7 +35,7 @@ struct AjoutRapideVue: View {
 
     private var contenu: some View {
         VStack(spacing: 12) {
-            Text("\(remboursement ? "−" : "")\(saisie.isEmpty ? "0" : saisie) €")
+            Text("\(remboursement && (centimes ?? 0) != 0 ? "−" : "")\(saisie.isEmpty ? "0" : saisie) €")
                 .font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(remboursement ? .green : .primary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -100,7 +100,8 @@ struct AjoutRapideVue: View {
             if let i = saisie.firstIndex(of: ","), saisie.distance(from: i, to: saisie.endIndex) > 2 { return }
             // Au plus autant de chiffres avant la virgule que le plafond (4 : max 9 999,99 €).
             if !saisie.contains(","), saisie.count >= String(Montant.plafond / 100).count { return }
-            saisie += t
+            // Un zéro seul est remplacé : « 5 € » et non « 05 € ».
+            if saisie == "0" { saisie = t } else { saisie += t }
         }
     }
 

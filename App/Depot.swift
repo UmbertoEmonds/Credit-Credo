@@ -1,13 +1,14 @@
+import Combine
 import Foundation
 import SwiftData
 import CredoCore
 
 enum ErreurDepot: LocalizedError {
-    case dernierBudget
+    case budgetLePlusAncien
 
     var errorDescription: String? {
         switch self {
-        case .dernierBudget: "Il faut garder au moins un budget."
+        case .budgetLePlusAncien: "Le premier budget ne peut pas être supprimé : modifie plutôt son montant."
         }
     }
 }
@@ -23,6 +24,11 @@ struct Depot {
         c.timeZone = TimeZone(identifier: "Europe/Paris")!
         return c
     }()
+
+    /// Minuit passé pendant que l'app reste ouverte : les écrans datés se redessinent.
+    nonisolated static var changementDeJour: Publishers.ReceiveOn<NotificationCenter.Publisher, RunLoop> {
+        NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)
+    }
 
     /// Clé `UserDefaults` de la dernière capture Apple Pay (relue par les tâches suivantes).
     static let cleDerniereCaptureApplePay = "derniereCaptureApplePay"
@@ -130,23 +136,31 @@ struct Depot {
 
     /// Remplace toutes les données. À n'appeler qu'avec une sauvegarde déjà validée par `decoder`.
     func remplacerTout(par s: Sauvegarde) throws {
-        // Aucun `save` entre suppressions et insertions, et `rollback` au moindre échec : le contexte principal
-        // s'enregistre tout seul, un état à moitié restauré ne doit jamais rester en attente.
-        // Supprimer puis réinsérer les mêmes clés `.unique` (id, nom) avant un seul `save` pourrait
-        // provoquer un conflit : non vérifiable sans simulateur, d'où le filet de sécurité.
+        // Deux enregistrements distincts : tout vider, puis tout insérer. Supprimer et réinsérer les mêmes
+        // clés `.unique` (id, nom) dans un seul `save` a un comportement SwiftData incertain.
+        // Si l'insertion échoue, l'état d'avant (relu ici) est remis en place.
+        let avant = try exporter()
         do {
-            try remplacer(par: s)
+            try vider()
+            try inserer(s)
         } catch {
             contexte.rollback()
+            try? vider()
+            try? inserer(avant)
             throw error
         }
     }
 
-    private func remplacer(par s: Sauvegarde) throws {
-        try contexte.delete(model: DepenseModele.self)
-        try contexte.delete(model: CategorieModele.self)
-        try contexte.delete(model: RegleModele.self)
-        try contexte.delete(model: BudgetModele.self)
+    /// Supprime objet par objet (pas de suppression en masse) puis enregistre.
+    private func vider() throws {
+        try contexte.fetch(FetchDescriptor<DepenseModele>()).forEach { contexte.delete($0) }
+        try contexte.fetch(FetchDescriptor<CategorieModele>()).forEach { contexte.delete($0) }
+        try contexte.fetch(FetchDescriptor<RegleModele>()).forEach { contexte.delete($0) }
+        try contexte.fetch(FetchDescriptor<BudgetModele>()).forEach { contexte.delete($0) }
+        try contexte.save()
+    }
+
+    private func inserer(_ s: Sauvegarde) throws {
         s.categories.forEach { contexte.insert(CategorieModele($0)) }
         s.regles.forEach { contexte.insert(RegleModele($0)) }
         s.budgets.forEach { contexte.insert(BudgetModele($0)) }
@@ -191,9 +205,12 @@ struct Depot {
         try enregistrerModifications()
     }
 
-    /// Refuse de supprimer le dernier budget restant.
+    /// Refuse de supprimer le budget le plus ancien : sans lui, les périodes situées avant
+    /// le budget suivant n'auraient plus de budget (reste à 0 €). Garde aussi au moins un budget.
     func supprimerBudget(_ b: BudgetModele) throws {
-        guard budgets().count > 1 else { throw ErreurDepot.dernierBudget }
+        guard let plusAncien = budgets().last, plusAncien.persistentModelID != b.persistentModelID else {
+            throw ErreurDepot.budgetLePlusAncien
+        }
         contexte.delete(b)
         try enregistrerModifications()
     }

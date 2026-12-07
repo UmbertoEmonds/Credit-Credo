@@ -93,7 +93,7 @@ struct BudgetVue: View {
     let budget: BudgetModele
     @Environment(\.modelContext) private var contexte
     @Environment(\.dismiss) private var dismiss
-    @Query private var budgets: [BudgetModele]
+    @Query(sort: \BudgetModele.dateEffet) private var budgets: [BudgetModele]
     @State private var saisie: String
     @State private var confirmation = false
     @State private var erreur: String?
@@ -106,9 +106,18 @@ struct BudgetVue: View {
     }
 
     private var depot: Depot { Depot(contexte: contexte) }
-    private var dernier: Bool { budgets.count <= 1 }
+    private var premier: Bool { budgets.first?.persistentModelID == budget.persistentModelID }
 
     var body: some View {
+        // Après la suppression, la vue peut encore être rendue avec un modèle supprimé.
+        if budget.isDeleted || budget.modelContext == nil {
+            EmptyView()
+        } else {
+            formulaire
+        }
+    }
+
+    private var formulaire: some View {
         Form {
             Section("Montant par mois") {
                 HStack {
@@ -121,9 +130,9 @@ struct BudgetVue: View {
             }
             Section {
                 Button("Supprimer ce budget", role: .destructive) { confirmation = true }
-                    .disabled(dernier)
+                    .disabled(premier)
             } footer: {
-                if dernier { Text("Il faut garder au moins un budget.") }
+                if premier { Text("Le premier budget ne peut pas être supprimé : modifie plutôt son montant.") }
             }
         }
         .scrollDismissesKeyboard(.interactively)

@@ -48,7 +48,9 @@ final class ServiceAELF {
         var requete = URLRequest(url: urlMesse(maintenant))
         requete.timeoutInterval = 15
         do {
-            let (data, reponse) = try await URLSession.shared.data(for: requete)
+            // Tâche détachée de l'appelant : quitter l'accueil annule son `.task`, et une requête annulée
+            // passerait à tort pour une coupure réseau (« hors connexion »).
+            let (data, reponse) = try await Task { try await URLSession.shared.data(for: requete) }.value
             guard (reponse as? HTTPURLResponse)?.statusCode == 200 else { throw ErreurEvangile.absent }
             let evangile = try lireEvangile(data)
             cache = evangile
