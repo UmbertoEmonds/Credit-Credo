@@ -2,6 +2,13 @@ import Foundation
 
 /// Montants en centimes (Int ; négatif = remboursement). Jamais de Double pour l'argent.
 public enum Montant {
+    /// Euros entiers arrondis vers le bas (ex. 3473 → « 34 € », −50 → « −1 € ») : assez court
+    /// pour le centre du widget rond, sans jamais annoncer plus qu'il ne reste.
+    public static func euros(_ centimes: Int) -> String {
+        let e = centimes >= 0 ? centimes / 100 : -((-centimes + 99) / 100)
+        return e < 0 ? "−\(-e) €" : "\(e) €"
+    }
+
     /// Formate des centimes en euros, locale fr_FR (ex. « 1 234,56 € »).
     public static func format(_ centimes: Int) -> String {
         let f = NumberFormatter()

@@ -27,3 +27,12 @@ import Testing
     #expect(Montant.saisie(-1250) == "12,50")
     #expect(Montant.plafond == 999_999)
 }
+
+@Test func eurosEntiers() {
+    // Arrondi vers le bas : le widget rond n'annonce jamais plus qu'il ne reste.
+    #expect(Montant.euros(3473) == "34 €")
+    #expect(Montant.euros(5000) == "50 €")
+    #expect(Montant.euros(99) == "0 €")
+    #expect(Montant.euros(-50) == "−1 €")
+    #expect(Montant.euros(-1200) == "−12 €")
+}
