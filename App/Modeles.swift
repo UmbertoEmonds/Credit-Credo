@@ -83,8 +83,11 @@ final class BudgetModele {
 }
 
 extension ModelContainer {
-    /// Conteneur par défaut, dans le bac à sable de l'app (pas d'App Group : voir tâche 11).
+    /// Base figée dans le bac à sable de l'app. Sans `groupContainer: .none`, SwiftData (`.automatic`)
+    /// ouvrirait une base neuve dans l'App Group dès que l'entitlement existe : les dépenses sembleraient perdues.
     static func credoCredit() throws -> ModelContainer {
-        try ModelContainer(for: DepenseModele.self, CategorieModele.self, RegleModele.self, BudgetModele.self)
+        let schema = Schema([DepenseModele.self, CategorieModele.self, RegleModele.self, BudgetModele.self])
+        let configuration = ModelConfiguration(schema: schema, groupContainer: .none)
+        return try ModelContainer(for: schema, configurations: [configuration])
     }
 }
