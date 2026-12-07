@@ -45,7 +45,7 @@ struct CredoCreditApp: App {
 
     init() {
         do {
-            conteneur = try ModelContainer.credoCredit()
+            conteneur = try Stockage.ouvrir()
         } catch {
             fatalError("Impossible d'ouvrir la base de données : \(error)")
         }
@@ -60,6 +60,10 @@ struct CredoCreditApp: App {
         WindowGroup {
             AccueilVue(ajoutOuvert: $action.ajoutDemande)
                 .tint(.green)
+                .onOpenURL { url in
+                    // Toucher le widget : credocredit://ajouter ouvre la feuille d'ajout.
+                    if url.scheme == "credocredit", url.host == "ajouter" { action.ajoutDemande = true }
+                }
         }
         .modelContainer(conteneur)
     }

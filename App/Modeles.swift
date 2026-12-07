@@ -83,8 +83,21 @@ final class BudgetModele {
 }
 
 extension ModelContainer {
-    /// Conteneur par défaut, dans le bac à sable de l'app (pas d'App Group : voir tâche 11).
+    private static var schemaCredo: Schema {
+        Schema([DepenseModele.self, CategorieModele.self, RegleModele.self, BudgetModele.self])
+    }
+
+    /// Base dans l'App Group : le widget la lit. Sans identifiant explicite, SwiftData (`.automatic`)
+    /// choisirait seul l'emplacement ; on le fixe pour que l'appli et le widget ouvrent le même fichier.
     static func credoCredit() throws -> ModelContainer {
-        try ModelContainer(for: DepenseModele.self, CategorieModele.self, RegleModele.self, BudgetModele.self)
+        let configuration = ModelConfiguration(schema: schemaCredo,
+                                               groupContainer: .identifier("group.app.credocredit.perso"))
+        return try ModelContainer(for: schemaCredo, configurations: [configuration])
+    }
+
+    /// Ancienne base, figée dans le bac à sable de l'app (`.none`) : source de la migration, jamais modifiée.
+    static func ancienneBase() throws -> ModelContainer {
+        let configuration = ModelConfiguration(schema: schemaCredo, groupContainer: .none)
+        return try ModelContainer(for: schemaCredo, configurations: [configuration])
     }
 }

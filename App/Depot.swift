@@ -1,6 +1,7 @@
 import Combine
 import Foundation
 import SwiftData
+import WidgetKit
 import CredoCore
 
 enum ErreurDepot: LocalizedError {
@@ -48,10 +49,7 @@ struct Depot {
         let manquantes = Defauts.categories.filter { !existantes.contains($0.nom) }
         guard !manquantes.isEmpty else { return }
         manquantes.forEach { contexte.insert(CategorieModele($0)) }
-        do { try contexte.save() } catch {
-            contexte.rollback()
-            throw error
-        }
+        try enregistrerEtActualiser()
     }
 
     @discardableResult
@@ -77,11 +75,7 @@ struct Depot {
         }
 
         contexte.insert(nouvelle)
-        do { try contexte.save() } catch {
-            // Sans cela, l'insertion resterait en attente et l'enregistrement automatique pourrait la persister.
-            contexte.rollback()
-            throw error
-        }
+        try enregistrerEtActualiser()
         if source == .applePay {
             UserDefaults.standard.set(Date.now, forKey: Self.cleDerniereCaptureApplePay)
         }
@@ -174,17 +168,24 @@ struct Depot {
                                           commercant: d.commercant, categorie: d.categorie, note: d.note,
                                           source: d.source, raison: d.raisonVerification))
         }
-        try contexte.save()
+        try enregistrerEtActualiser()
     }
 
     // MARK: - Écritures et lectures pour les écrans
 
     /// Enregistre les modifications en attente ; annule tout en cas d'échec.
     func enregistrerModifications() throws {
+        try enregistrerEtActualiser()
+    }
+
+    /// Seul point d'enregistrement : sans le rollback, une insertion en attente serait persistée plus tard
+    /// par l'enregistrement automatique ; après un succès, le widget relit tout de suite la base.
+    private func enregistrerEtActualiser() throws {
         do { try contexte.save() } catch {
             contexte.rollback()
             throw error
         }
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     func supprimer(_ depense: DepenseModele) throws {

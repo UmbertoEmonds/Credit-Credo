@@ -36,13 +36,24 @@ targets:
       - path: App
     dependencies:
       - package: CredoCore
+      - target: CredoCreditWidget
+        embed: true
+    entitlements:
+      path: App/CredoCredit.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.credocredit.perso
     info:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: "Crédit & Credo"
-        CFBundleShortVersionString: "1.0.1"
+        CFBundleShortVersionString: "1.1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
+        CFBundleURLTypes:
+          - CFBundleURLName: app.credocredit.perso
+            CFBundleURLSchemes:
+              - credocredit
         UIApplicationShortcutItems:
           - UIApplicationShortcutItemType: app.credocredit.ajouter
             UIApplicationShortcutItemTitle: Ajouter une dépense
@@ -65,4 +76,38 @@ targets:
         PRODUCT_NAME: CredoCredit
         CODE_SIGN_STYLE: Automatic
         # Swift 5 : évite la concurrence stricte de Swift 6, encore pénible avec SwiftData et App Intents.
+        SWIFT_VERSION: "5.0"
+
+  # Extension WidgetKit : même signature que l'appli, et le même App Group, par lequel le widget lit la base de l'appli.
+  CredoCreditWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+      - path: App/Modeles.swift
+      - path: App/Depot.swift
+      - path: App/AffichageReste.swift
+    dependencies:
+      - package: CredoCore
+    entitlements:
+      path: Widget/CredoCreditWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.credocredit.perso
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: "Crédit & Credo"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    configFiles:
+      Debug: Config/Signature.xcconfig
+      Release: Config/Signature.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.credocredit.perso.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "5.0"
