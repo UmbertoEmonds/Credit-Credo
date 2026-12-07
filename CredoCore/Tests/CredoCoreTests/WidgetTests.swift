@@ -38,10 +38,16 @@ import Foundation
 }
 
 @Test func decisionDuStockage() {
-    #expect(decisionStockage(marqueurPose: true,  groupeVide: false, ancienneVide: false) == .groupe)
-    #expect(decisionStockage(marqueurPose: true,  groupeVide: true,  ancienneVide: false) == .groupe)   // jamais de repli après succès
-    #expect(decisionStockage(marqueurPose: false, groupeVide: true,  ancienneVide: false) == .migrer)
-    #expect(decisionStockage(marqueurPose: false, groupeVide: true,  ancienneVide: true)  == .groupe)   // installation neuve
-    #expect(decisionStockage(marqueurPose: false, groupeVide: false, ancienneVide: false) == .ancienne) // état imprévu : ne rien écraser
-    #expect(decisionStockage(marqueurPose: false, groupeVide: false, ancienneVide: true)  == .groupe)
+    func d(_ m: Bool, _ g: Bool, _ a: Bool, _ c: Bool = false) -> DecisionStockage {
+        decisionStockage(marqueurPose: m, groupeVide: g, ancienneVide: a, groupeContientAncienne: c)
+    }
+    #expect(d(true,  false, false) == .groupe)
+    #expect(d(true,  true,  false) == .groupe)   // jamais de repli après succès
+    #expect(d(false, true,  false) == .migrer)
+    #expect(d(false, true,  true)  == .groupe)   // installation neuve
+    #expect(d(false, false, false) == .ancienne) // état imprévu : ne rien écraser
+    #expect(d(false, false, true)  == .groupe)
+    #expect(d(false, false, false, true)  == .groupe)   // migration déjà faite, marqueur perdu : on adopte
+    #expect(d(false, true,  false, true)  == .migrer)   // groupe vide : l'argument est ignoré
+    #expect(d(true,  false, false, false) == .groupe)
 }

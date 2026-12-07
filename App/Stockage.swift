@@ -11,28 +11,43 @@ enum Stockage {
     static func ouvrir() throws -> ModelContainer {
         let defauts = UserDefaults.standard
         let marqueur = defauts.bool(forKey: cleMarqueur)
-        let groupe = try ModelContainer.credoCredit()
-
         // Une fois le marqueur posé, l'ancienne base n'est plus jamais ouverte.
-        if marqueur { return groupe }
+        if marqueur { return try ModelContainer.credoCredit() }
 
+        // Sans marqueur, un groupe impossible à ouvrir ne doit pas empêcher l'app de démarrer.
         let ancienne = try ModelContainer.ancienneBase()
-        switch decisionStockage(marqueurPose: false,
-                                groupeVide: estVide(groupe),
-                                ancienneVide: estVide(ancienne)) {
+        guard let groupe = try? ModelContainer.credoCredit() else { return ancienne }
+        let groupeVide = estVide(groupe)
+        let ancienneVide = estVide(ancienne)
+        // Calculé seulement si la décision en dépend (les deux bases contiennent des données).
+        let contient = !groupeVide && !ancienneVide && idsDepenses(groupe).isSuperset(of: idsDepenses(ancienne))
+        switch decisionStockage(marqueurPose: false, groupeVide: groupeVide, ancienneVide: ancienneVide,
+                                groupeContientAncienne: contient) {
         case .ancienne:
             return ancienne
         case .groupe:
-            defauts.set(true, forKey: cleMarqueur)
+            poserMarqueur()
             return groupe
         case .migrer:
             if migrer(de: ancienne, vers: groupe) {
-                defauts.set(true, forKey: cleMarqueur)
+                poserMarqueur()
                 return groupe
             }
             viderLeGroupe(groupe)
             return ancienne
         }
+    }
+
+    /// Le flush immédiat réduit le risque de perdre le marqueur si l'app est tuée juste après.
+    private static func poserMarqueur() {
+        UserDefaults.standard.set(true, forKey: cleMarqueur)
+        UserDefaults.standard.synchronize()
+    }
+
+    @MainActor
+    private static func idsDepenses(_ conteneur: ModelContainer) -> Set<UUID> {
+        let depenses = (try? conteneur.mainContext.fetch(FetchDescriptor<DepenseModele>())) ?? []
+        return Set(depenses.map(\.id))
     }
 
     /// Une base sans aucune catégorie n'a jamais été amorcée : on la considère vide.
@@ -52,7 +67,7 @@ enum Stockage {
             // `remplacerTout` termine par `amorcer()` : le groupe peut avoir plus de catégories (« Autre »),
             // jamais moins.
             let nomsCopies = Set(copie.categories.map(\.nom))
-            return copie.depenses.count == sauvegarde.depenses.count
+            return Set(copie.depenses.map(\.id)) == Set(sauvegarde.depenses.map(\.id))
                 && copie.regles.count == sauvegarde.regles.count
                 && copie.budgets.count == sauvegarde.budgets.count
                 && Set(sauvegarde.categories.map(\.nom)).isSubset(of: nomsCopies)

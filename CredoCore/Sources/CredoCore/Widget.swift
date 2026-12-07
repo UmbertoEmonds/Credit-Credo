@@ -18,10 +18,13 @@ public func datesDuWidget(depuis maintenant: Date) -> [Date] {
 public enum DecisionStockage: Equatable, Sendable { case groupe, migrer, ancienne }
 
 /// Le marqueur n'est posé qu'après une migration vérifiée : une fois posé, on ne revient jamais à l'ancienne base.
-/// Sans marqueur, on ne migre que depuis une base de groupe vide ; si les deux contiennent des données
-/// (état imprévu), on garde l'ancienne sans rien écraser.
-public func decisionStockage(marqueurPose: Bool, groupeVide: Bool, ancienneVide: Bool) -> DecisionStockage {
+/// Sans marqueur, on ne migre que depuis une base de groupe vide. Si les deux contiennent des données :
+/// le groupe qui contient déjà toutes les dépenses de l'ancienne est une migration réussie dont le marqueur
+/// s'est perdu (on l'adopte) ; sinon c'est un état imprévu, on garde l'ancienne sans rien écraser.
+public func decisionStockage(marqueurPose: Bool, groupeVide: Bool, ancienneVide: Bool,
+                             groupeContientAncienne: Bool) -> DecisionStockage {
     if marqueurPose { return .groupe }
     if ancienneVide { return .groupe }
-    return groupeVide ? .migrer : .ancienne
+    if groupeVide { return .migrer }
+    return groupeContientAncienne ? .groupe : .ancienne
 }
