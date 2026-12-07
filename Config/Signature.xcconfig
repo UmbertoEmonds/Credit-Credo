@@ -1,0 +1,3 @@
+// Signature : l'équipe personnelle se met dans Config/Signature.local.xcconfig (ignoré par git).
+DEVELOPMENT_TEAM =
+#include? "Signature.local.xcconfig"

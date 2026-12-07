@@ -1,0 +1,428 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1C49E1F4CF0218E5CDC48A82 /* Mois.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C396D30E74F7ADB24616177 /* Mois.swift */; };
+		1CA05CF9C18FFA4DA7F33963 /* Depot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7194D9537D34A01AA168D04B /* Depot.swift */; };
+		1D2E4AA03766BA22700A2330 /* Verre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BD756F6DE9ACB636EB5EAA /* Verre.swift */; };
+		2D3D656EB9E7631B9E4F3306 /* ServiceAELF.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDAC41FDF8D1E62C57B666C8 /* ServiceAELF.swift */; };
+		35791A8CAA854AA74267D221 /* Bible.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2EEBA7E0834AF5E5E589E55 /* Bible.swift */; };
+		375FE788D79C8B3A496CEE59 /* CarteEvangile.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */; };
+		3C4D32C31CD44A2533912268 /* DetailDepense.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */; };
+		472FF763718641A82D6BCAF3 /* CredoCreditApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */; };
+		5AFAE42A421A867A16D46578 /* SauvegardeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */; };
+		728C44A10C9C4A335FF8468B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4D7A90388531A6B5C13F94A0 /* Assets.xcassets */; };
+		8AE71DAE108C6656F3DC38F9 /* Modeles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8049ECE65D486F642BD4951 /* Modeles.swift */; };
+		8F1EF8B1DA1E3958C3490EC0 /* AjoutRapide.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F67F71B9B203D5BD491E83 /* AjoutRapide.swift */; };
+		C9022DCA883862F7DDC20F4D /* Reglages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */; };
+		D281B3DDE7907E49019DEEE0 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 813FFBAACD52E278D6664320 /* AppIcon.icon */; };
+		E39D7612ED297C3938D6D3F5 /* CredoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7CD4F23B37FB870AF6809668 /* CredoCore */; };
+		FBFC04A98A536DB23CEF0351 /* Accueil.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67A0607A578B145D9279DFD /* Accueil.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1F87D890E71A688AC9F32880 /* Signature.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signature.xcconfig; sourceTree = "<group>"; };
+		35BD756F6DE9ACB636EB5EAA /* Verre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Verre.swift; sourceTree = "<group>"; };
+		4C396D30E74F7ADB24616177 /* Mois.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mois.swift; sourceTree = "<group>"; };
+		4D7A90388531A6B5C13F94A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredoCreditApp.swift; sourceTree = "<group>"; };
+		4F4C1C54ECB457B8DF7C5182 /* CredoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CredoCore; path = CredoCore; sourceTree = SOURCE_ROOT; };
+		5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailDepense.swift; sourceTree = "<group>"; };
+		5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reglages.swift; sourceTree = "<group>"; };
+		7194D9537D34A01AA168D04B /* Depot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Depot.swift; sourceTree = "<group>"; };
+		813FFBAACD52E278D6664320 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SauvegardeSection.swift; sourceTree = "<group>"; };
+		A8049ECE65D486F642BD4951 /* Modeles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modeles.swift; sourceTree = "<group>"; };
+		AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarteEvangile.swift; sourceTree = "<group>"; };
+		BCE82684E41C1D56502384D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C5ED89AEDA4476C73929780A /* CredoCredit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CredoCredit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E67A0607A578B145D9279DFD /* Accueil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accueil.swift; sourceTree = "<group>"; };
+		EDAC41FDF8D1E62C57B666C8 /* ServiceAELF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceAELF.swift; sourceTree = "<group>"; };
+		F0F67F71B9B203D5BD491E83 /* AjoutRapide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AjoutRapide.swift; sourceTree = "<group>"; };
+		F2EEBA7E0834AF5E5E589E55 /* Bible.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bible.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C907D1BC5C03D3C1E8A64088 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E39D7612ED297C3938D6D3F5 /* CredoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		36A56F86568283565DFBF6A0 /* Vues */ = {
+			isa = PBXGroup;
+			children = (
+				E67A0607A578B145D9279DFD /* Accueil.swift */,
+				F0F67F71B9B203D5BD491E83 /* AjoutRapide.swift */,
+				F2EEBA7E0834AF5E5E589E55 /* Bible.swift */,
+				AFE7C552C109FA2E5C7B906C /* CarteEvangile.swift */,
+				5722049BC1F0CC37F3C24E4B /* DetailDepense.swift */,
+				4C396D30E74F7ADB24616177 /* Mois.swift */,
+				5F13AD1A8B5336F0CB702CC0 /* Reglages.swift */,
+				817EECB6505C6DA96D2E7F34 /* SauvegardeSection.swift */,
+				35BD756F6DE9ACB636EB5EAA /* Verre.swift */,
+			);
+			path = Vues;
+			sourceTree = "<group>";
+		};
+		4067117B29BD1B586A694596 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				1F87D890E71A688AC9F32880 /* Signature.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		4BE7133890477EC4A02C5457 = {
+			isa = PBXGroup;
+			children = (
+				6FBDFB1FFA2861B6F0C2195F /* App */,
+				4067117B29BD1B586A694596 /* Config */,
+				95A7DB9EB5DB118C808071B5 /* Packages */,
+				B1A8D34B06B7F1A15564057D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6FBDFB1FFA2861B6F0C2195F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				813FFBAACD52E278D6664320 /* AppIcon.icon */,
+				4D7A90388531A6B5C13F94A0 /* Assets.xcassets */,
+				4DA1BDECB49DE5414EB7E98D /* CredoCreditApp.swift */,
+				7194D9537D34A01AA168D04B /* Depot.swift */,
+				BCE82684E41C1D56502384D1 /* Info.plist */,
+				A8049ECE65D486F642BD4951 /* Modeles.swift */,
+				EDAC41FDF8D1E62C57B666C8 /* ServiceAELF.swift */,
+				36A56F86568283565DFBF6A0 /* Vues */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		95A7DB9EB5DB118C808071B5 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				4F4C1C54ECB457B8DF7C5182 /* CredoCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		B1A8D34B06B7F1A15564057D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C5ED89AEDA4476C73929780A /* CredoCredit.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3224383D28550E04DAB7B657 /* CredoCredit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 89F828A3674449A97C3FB366 /* Build configuration list for PBXNativeTarget "CredoCredit" */;
+			buildPhases = (
+				26F92EDDAB402CB57D96BD9C /* Sources */,
+				FE11F90CAA12C383198E454D /* Resources */,
+				C907D1BC5C03D3C1E8A64088 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CredoCredit;
+			packageProductDependencies = (
+				7CD4F23B37FB870AF6809668 /* CredoCore */,
+			);
+			productName = CredoCredit;
+			productReference = C5ED89AEDA4476C73929780A /* CredoCredit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4953E1C9134AD3BE5B94D161 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3224383D28550E04DAB7B657 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7A441C2CE74CC47C683FD57A /* Build configuration list for PBXProject "CredoCredit" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				fr,
+			);
+			mainGroup = 4BE7133890477EC4A02C5457;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				ECCBB97666CA86CE1107ABA4 /* XCLocalSwiftPackageReference "CredoCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B1A8D34B06B7F1A15564057D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3224383D28550E04DAB7B657 /* CredoCredit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FE11F90CAA12C383198E454D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D281B3DDE7907E49019DEEE0 /* AppIcon.icon in Resources */,
+				728C44A10C9C4A335FF8468B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		26F92EDDAB402CB57D96BD9C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FBFC04A98A536DB23CEF0351 /* Accueil.swift in Sources */,
+				8F1EF8B1DA1E3958C3490EC0 /* AjoutRapide.swift in Sources */,
+				35791A8CAA854AA74267D221 /* Bible.swift in Sources */,
+				375FE788D79C8B3A496CEE59 /* CarteEvangile.swift in Sources */,
+				472FF763718641A82D6BCAF3 /* CredoCreditApp.swift in Sources */,
+				1CA05CF9C18FFA4DA7F33963 /* Depot.swift in Sources */,
+				3C4D32C31CD44A2533912268 /* DetailDepense.swift in Sources */,
+				8AE71DAE108C6656F3DC38F9 /* Modeles.swift in Sources */,
+				1C49E1F4CF0218E5CDC48A82 /* Mois.swift in Sources */,
+				C9022DCA883862F7DDC20F4D /* Reglages.swift in Sources */,
+				5AFAE42A421A867A16D46578 /* SauvegardeSection.swift in Sources */,
+				2D3D656EB9E7631B9E4F3306 /* ServiceAELF.swift in Sources */,
+				1D2E4AA03766BA22700A2330 /* Verre.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		435ADE9219A3AF42A74DE57F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		84CD3AAA7C1EFAE11B732D53 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1F87D890E71A688AC9F32880 /* Signature.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.credocredit.perso;
+				PRODUCT_NAME = CredoCredit;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AF0DE91F97D0B1D4330974A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D47E120EF3A2A1714609A8D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1F87D890E71A688AC9F32880 /* Signature.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.credocredit.perso;
+				PRODUCT_NAME = CredoCredit;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7A441C2CE74CC47C683FD57A /* Build configuration list for PBXProject "CredoCredit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				435ADE9219A3AF42A74DE57F /* Debug */,
+				AF0DE91F97D0B1D4330974A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		89F828A3674449A97C3FB366 /* Build configuration list for PBXNativeTarget "CredoCredit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84CD3AAA7C1EFAE11B732D53 /* Debug */,
+				D47E120EF3A2A1714609A8D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		ECCBB97666CA86CE1107ABA4 /* XCLocalSwiftPackageReference "CredoCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = CredoCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7CD4F23B37FB870AF6809668 /* CredoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CredoCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4953E1C9134AD3BE5B94D161 /* Project object */;
+}
