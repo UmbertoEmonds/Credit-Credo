@@ -12,9 +12,10 @@ func couleurReste(_ niveau: NiveauReste) -> Color {
     }
 }
 
-/// « encore 4 jours », « encore 1 jour ».
+/// « encore 4 jours », « encore 2 jours », puis « dernier jour » : le compte inclut aujourd'hui,
+/// donc « encore 1 jour » se lirait à tort comme « il reste demain ».
 func texteJours(_ n: Int) -> String {
-    "encore \(n) \(n > 1 ? "jours" : "jour")"
+    n > 1 ? "encore \(n) jours" : "dernier jour"
 }
 
 /// Part du budget dépensée, bornée à 0...1 ; sans budget, la barre est pleine dès la première dépense.
