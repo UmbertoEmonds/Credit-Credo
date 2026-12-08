@@ -127,7 +127,7 @@ struct VueReste: View {
     }
 
     private func enLigne(reste: Int, jours: Int) -> some View {
-        Text("\(Montant.format(reste)) · \(jours) j").privacySensitive()
+        Text("\(Montant.format(reste)) · \(jours > 1 ? "\(jours) j" : "dernier jour")").privacySensitive()
     }
 }
 
