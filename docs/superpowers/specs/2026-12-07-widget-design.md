@@ -25,7 +25,8 @@ toucher = ouvrir l'appli au bon endroit ; aperçu de galerie réaliste ; prise e
 
 ## Objectifs
 
-1. Widget **petit** (`systemSmall`) sur l'écran d'accueil.
+1. Widget **petit** (`systemSmall`) sur l'écran d'accueil, et **moyen** (`systemMedium`, ajouté en 1.3.0 à la
+   demande de l'auteur) : même contenu à l'horizontale, montant en grand, plus le montant déjà dépensé.
 2. Widgets d'écran verrouillé **rectangulaire** (`accessoryRectangular`), **rond** (`accessoryCircular`, ajouté en
    1.2.0 : le rectangulaire n'occupe que la moitié de la zone, l'auteur voulait la remplir) et **en ligne**
    (`accessoryInline`). Le rond affiche un anneau qui se vide et le reste en euros entiers arrondis vers le bas.
@@ -39,7 +40,7 @@ toucher = ouvrir l'appli au bon endroit ; aperçu de galerie réaliste ; prise e
 
 - Évangile ou Tempérance dans ce widget (un second widget pourra venir plus tard).
 - Ajouter une dépense **depuis** le widget sans ouvrir l'appli (boutons interactifs).
-- Tailles moyenne et grande, Centre de contrôle, Live Activity, Apple Watch.
+- Grande taille, Centre de contrôle, Live Activity, Apple Watch.
 - Réglage de confidentialité dans le widget (le masquage verrouillé est le seul comportement).
 
 ## Anti-objectifs (échec même si « ça marche »)
