@@ -69,18 +69,19 @@ struct VueReste: View {
                 case .accessoryInline: enLigne(reste: reste, jours: jours)
                 case .accessoryCircular: rond(reste: reste, budget: budget, depense: depense)
                 case .accessoryRectangular: rectangulaire(reste: reste, budget: budget, depense: depense, jours: jours)
+                case .systemMedium: moyen(reste: reste, budget: budget, depense: depense, jours: jours)
                 default: petit(reste: reste, budget: budget, depense: depense, jours: jours)
                 }
             }
         }
         .widgetURL(URL(string: "credocredit://ajouter"))
         .containerBackground(for: .widget) {
-            if famille == .systemSmall { Rectangle().fill(.fill.tertiary) } else { Color.clear }
+            if famille == .systemSmall || famille == .systemMedium { Rectangle().fill(.fill.tertiary) } else { Color.clear }
         }
     }
 
     private var indisponible: some View {
-        Text("Ouvre Crédit & Credo").font(famille == .systemSmall ? .subheadline : .caption).multilineTextAlignment(.center)
+        Text("Ouvre Crédit & Credo").font(famille == .systemSmall || famille == .systemMedium ? .subheadline : .caption).multilineTextAlignment(.center)
     }
 
     private func petit(reste: Int, budget: Int, depense: Int, jours: Int) -> some View {
@@ -99,6 +100,37 @@ struct VueReste: View {
                 .privacySensitive()
             Text("sur \(Montant.format(budget))").font(.caption).foregroundStyle(.secondary)
             Text(texteJours(jours)).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    /// Format horizontal : le montant en grand à gauche, les jours à droite, la barre sur toute la largeur.
+    private func moyen(reste: Int, budget: Int, depense: Int, jours: Int) -> some View {
+        let couleur = couleurReste(niveauReste(reste: reste, budget: budget))
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Reste").font(.subheadline).foregroundStyle(.secondary)
+                Spacer()
+                Text(texteJours(jours)).font(.subheadline).foregroundStyle(.secondary)
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(Montant.format(reste))
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .foregroundStyle(couleur)
+                    .minimumScaleFactor(0.6).lineLimit(1)
+                    .widgetAccentable()
+                    .privacySensitive()
+                if reste < 0 { Text("dépassé").font(.subheadline.bold()).foregroundStyle(.red) }
+            }
+            Spacer(minLength: 0)
+            ProgressView(value: ratioDepense(depense: depense, budget: budget))
+                .tint(couleur)
+                .privacySensitive()
+            HStack {
+                Text("\(Montant.format(depense)) dépensés").privacySensitive()
+                Spacer()
+                Text("sur \(Montant.format(budget))")
+            }
+            .font(.caption).foregroundStyle(.secondary)
         }
     }
 
@@ -138,7 +170,7 @@ struct CredoCreditWidget: Widget {
         }
         .configurationDisplayName("Reste")
         .description("Ce qu'il te reste jusqu'à la fin de la période.")
-        .supportedFamilies([.systemSmall, .accessoryRectangular, .accessoryCircular, .accessoryInline])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
 
